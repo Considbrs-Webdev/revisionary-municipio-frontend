@@ -27,6 +27,27 @@ const HIDDEN_METABOXES = [
 ];
 
 /**
+ * Metaboxar som ska döljas i wp-admin för revisorer (filtrerbart).
+ *
+ * @return string[] Element-ID:n utan inledande #.
+ */
+function hiddenMetaboxes(): array
+{
+    /**
+     * Filtrerar vilka metaboxar (element-ID:n) som döljs för revisorer i wp-admin.
+     *
+     * @param string[] $ids Standardlistan, t.ex. 'acf-group_64227d79a7f57' eller 'modularity-usage'.
+     */
+    $ids = apply_filters('revisionary_modularity_hidden_metaboxes', HIDDEN_METABOXES);
+
+    // Bara giltiga ID-tecken in i CSS:en.
+    return array_values(array_filter(
+        array_map('strval', (array) $ids),
+        static fn(string $id): bool => (bool) preg_match('/^[A-Za-z0-9_-]+$/', $id)
+    ));
+}
+
+/**
  * Är nuvarande (eller angiven) användare en revisor?
  */
 function isRevisor(?\WP_User $user = null): bool
@@ -130,10 +151,19 @@ add_filter('login_redirect', static function ($redirectTo, $requestedRedirectTo,
 
     // Ingen explicit redirect, eller den pekar på admin => startsidan.
     if ($target === '' || str_starts_with($target, admin_url()) || str_contains($target, 'wp-login.php')) {
-        return home_url('/');
+        $target = home_url('/');
     }
 
-    return $target;
+    /**
+     * Filtrerar vart en revisor skickas efter inloggning.
+     *
+     * @param string   $target               URL (startsidan, eller sidan man kom från).
+     * @param \WP_User $user                 Den inloggade revisorn.
+     * @param string   $requestedRedirectTo  Den ursprungligen begärda redirect_to-URL:en.
+     */
+    $filtered = apply_filters('revisionary_modularity_login_redirect', $target, $user, (string) $requestedRedirectTo);
+
+    return is_string($filtered) && $filtered !== '' ? $filtered : $target;
 }, 1000, 3);
 
 /**
@@ -211,6 +241,14 @@ add_action('wp_footer', static function () {
         && !(function_exists('rvy_in_revision_workflow') && rvy_in_revision_workflow($post))
         && !(function_exists('rvy_is_supported_post_type') && !rvy_is_supported_post_type($post->post_type))
         && ($target = revisionTarget($post))
+        /**
+         * Styr om knappen "Lämna förslag på ändringar" visas för en post.
+         *
+         * @param bool     $show   Standard true.
+         * @param \WP_Post $post   Sidan/posten som visas.
+         * @param array    $target ['url' => string, 'existing' => bool]
+         */
+        && apply_filters('revisionary_modularity_show_suggest_button', true, $post, $target)
     ) {
         $suggestUrl = $target['url'];
 
@@ -299,7 +337,7 @@ add_action('wp_footer', static function () {
  * frontend, men inte i admin-ajax. Anropet är aldrig cachat.
  */
 add_action('template_redirect', static function () {
-    if (!isset($_GET['wpmu_revisor_module_urls'])) {
+    if (!isset($_GET['revisionary_modularity_module_urls'])) {
         return;
     }
 
@@ -341,6 +379,18 @@ add_action('template_redirect', static function () {
             || (function_exists('rvy_is_supported_post_type') && !rvy_is_supported_post_type($module->post_type))
             || !($target = revisionTarget($module))
         ) {
+            continue;
+        }
+
+        /**
+         * Styr om en modul får en penna ("Lämna förslag på ändringar").
+         *
+         * @param bool     $show   Standard true.
+         * @param \WP_Post $module Modulposten (t.ex. post_type 'mod-spacer').
+         * @param array    $target ['url' => string, 'existing' => bool]
+         * @param int      $postId Sidan/posten modulen visas på.
+         */
+        if (!apply_filters('revisionary_modularity_show_module_pencil', true, $module, $target, $postId)) {
             continue;
         }
 
@@ -387,7 +437,7 @@ add_action('wp_footer', static function () {
             var ids = Object.keys(byId);
             if (!ids.length) { return; }
 
-            var url = cfg.endpoint + (cfg.endpoint.indexOf('?') === -1 ? '?' : '&') + 'wpmu_revisor_module_urls=1&post=' + cfg.postId + '&ids=' + ids.join(',');
+            var url = cfg.endpoint + (cfg.endpoint.indexOf('?') === -1 ? '?' : '&') + 'revisionary_modularity_module_urls=1&post=' + cfg.postId + '&ids=' + ids.join(',');
 
             fetch(url, { credentials: 'same-origin', cache: 'no-store' })
                 .then(function (r) { return r.json(); })
@@ -535,7 +585,7 @@ add_action('admin_head', static function () {
         html.wp-toolbar { padding-top: 0 !important; }
 
         /* Metaboxar som revisorer inte behöver se (dolda med CSS, värdena skickas fortfarande med oförändrade) */
-        <?php echo implode(",\n        ", array_map(static fn(string $id): string => '#' . $id, HIDDEN_METABOXES)); ?> { display: none !important; }
+        <?php echo implode(",\n        ", array_map(static fn(string $id): string => '#' . $id, hiddenMetaboxes())); ?> { display: none !important; }
         #wpcontent,
         #wpfooter,
         .auto-fold #wpcontent,
