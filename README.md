@@ -52,6 +52,20 @@ that adds its hooks; `Plugin::boot()` registers them all.
 | `Frontend\ModulePencils` | Per-module pencils and their URL endpoint |
 | `Navigation\SubmitReturn` | Return page cookie, redirect and banner after submitting |
 
+## Composer
+
+The package requires [Revisionary](https://wordpress.org/plugins/revisionary/) through
+[WPackagist](https://wpackagist.org) (`wpackagist-plugin/revisionary`). Composer ignores `repositories`
+declared by dependencies, so the consuming project must add the WPackagist repository itself:
+
+```json
+"repositories": [
+    { "type": "composer", "url": "https://wpackagist.org", "only": ["wpackagist-plugin/*"] }
+]
+```
+
+Modularity (Municipio) is not available on WPackagist and must be installed separately.
+
 ## Installation
 
 Place the folder in `wp-content/mu-plugins/wpmu-revisor-frontend/`. This requires `mu-plugins/loader.php`
