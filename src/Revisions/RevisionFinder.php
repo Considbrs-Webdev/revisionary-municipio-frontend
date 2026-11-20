@@ -87,4 +87,16 @@ final class RevisionFinder
 
         return ['url' => rvy_creation_action_url($post->ID, 'revise', ['front' => 1]), 'existing' => false];
     }
+
+    /**
+     * Front-end preview URL of a revision (Revisionary's own preview), or '' if unavailable.
+     */
+    public static function previewUrl(int $revisionId): string
+    {
+        if (!function_exists('rvy_preview_url') || !get_post($revisionId)) {
+            return '';
+        }
+
+        return (string) rvy_preview_url($revisionId);
+    }
 }

@@ -14,6 +14,12 @@ if (!defined('ABSPATH')) {
  */
 final class ModulePencils
 {
+    /**
+     * Module types that add nothing for an editor (pencils would only create noise). Filterable per module
+     * with revisionary_modularity_show_module_pencil.
+     */
+    private const NO_PENCIL_TYPES = ['mod-spacer'];
+
     public function register(): void
     {
         add_action('template_redirect', [$this, 'handleUrlEndpoint'], 1);
@@ -102,12 +108,12 @@ final class ModulePencils
             /**
              * Controls whether a module gets a pencil ("suggest changes").
              *
-             * @param bool     $show   Default true.
+             * @param bool     $show   Default true, false for module types without a pencil (e.g. mod-spacer).
              * @param \WP_Post $module The module post (e.g. post_type 'mod-spacer').
              * @param array    $target ['url' => string, 'existing' => bool]
              * @param int      $postId The page/post the module is displayed on.
              */
-            if (!apply_filters('revisionary_modularity_show_module_pencil', true, $module, $target, $postId)) {
+            if (!apply_filters('revisionary_modularity_show_module_pencil', !in_array($module->post_type, self::NO_PENCIL_TYPES, true), $module, $target, $postId)) {
                 continue;
             }
 

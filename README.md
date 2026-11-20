@@ -45,8 +45,10 @@ that adds its hooks; `Plugin::boot()` registers them all.
 | `Support\Capabilities` | In-memory module capabilities, reuse of unsent revisions |
 | `Revisions\RevisionFinder` | Own draft / pending revisions, create-revision target URL |
 | `Admin\AdminChrome` | Hides admin bar, menu and metaboxes; "back to the page" bar |
+| `Admin\EditorGuidance` | Plain-language notice, labels and preview link on the revision edit screen |
 | `Auth\LoginRedirect` | Redirect after login |
 | `Frontend\FloatingButtons` | Suggest / pending status / log out buttons |
+| `Frontend\UnsentChangesBar` | Yellow bar on pages where the revisor has an unsent draft |
 | `Frontend\ModulePencils` | Per-module pencils and their URL endpoint |
 | `Navigation\SubmitReturn` | Return page cookie, redirect and banner after submitting |
 

@@ -3,9 +3,11 @@
 namespace WpmuRevisorFrontend;
 
 use WpmuRevisorFrontend\Admin\AdminChrome;
+use WpmuRevisorFrontend\Admin\EditorGuidance;
 use WpmuRevisorFrontend\Auth\LoginRedirect;
 use WpmuRevisorFrontend\Frontend\FloatingButtons;
 use WpmuRevisorFrontend\Frontend\ModulePencils;
+use WpmuRevisorFrontend\Frontend\UnsentChangesBar;
 use WpmuRevisorFrontend\Navigation\SubmitReturn;
 use WpmuRevisorFrontend\Support\Capabilities;
 
@@ -40,10 +42,12 @@ final class Plugin
     {
         return [
             new AdminChrome(),
+            new EditorGuidance(),
             new Capabilities(),
             new LoginRedirect(),
             new FloatingButtons(),
             new ModulePencils(),
+            new UnsentChangesBar(),
             new SubmitReturn(),
         ];
     }
