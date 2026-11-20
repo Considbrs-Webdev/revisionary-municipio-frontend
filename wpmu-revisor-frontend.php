@@ -504,3 +504,34 @@ add_action('wp_head', static function () {
     </style>
     <?php
 });
+
+/**
+ * 7. Dölj toppbaren och sidomenyn i wp-admin för revisorer.
+ *
+ *    Detta är en förenkling av gränssnittet, inte en säkerhetsåtgärd: sidorna går fortfarande
+ *    att nå med direkta URL:er och rättigheterna styr vad som faktiskt är tillåtet.
+ */
+add_action('admin_head', static function () {
+    if (!isRevisor()) {
+        return;
+    }
+
+    ?>
+    <style>
+        #wpadminbar,
+        #adminmenumain { display: none !important; }
+        html.wp-toolbar { padding-top: 0 !important; }
+        #wpcontent,
+        #wpfooter,
+        .auto-fold #wpcontent,
+        .auto-fold #wpfooter,
+        .folded #wpcontent,
+        .folded #wpfooter { margin-left: 0 !important; }
+    </style>
+    <?php
+});
+
+// Visa inte heller adminbaren i admin (filtret ovan gäller redan frontend; här även admin).
+add_filter('show_admin_bar', static function ($show) {
+    return isRevisor() ? false : $show;
+}, 1000);
