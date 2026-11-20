@@ -1,0 +1,23 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [1.0.0] - 2026-11-20
+
+### Added
+
+- After a revisor submits a suggestion they are sent back to the page they came from, with a green confirmation banner. For modules, this is the page the module was edited from.
+- A "Tillbaka till sidan" (back to the page) button at the top of wp-admin for revisors.
+- Submitted suggestions that are waiting for review are clearly indicated: a yellow status button and a yellow top border on the page, and a struck-through pencil on modules.
+- A yellow bar on pages where the revisor has unsent changes, with links to continue the suggestion and to preview it.
+- A plain-language notice on the revision edit screen (saving is not enough, the suggestion must be submitted) and a link to preview the suggestion.
+- The `revisionary_modularity_after_submit_url` filter to control where a revisor is sent after submitting.
+
+### Changed
+
+- The plugin is now split into classes with PSR-4 autoloading (`WpmuRevisorFrontend\` in `src/`), with a Composer package definition.
+- Revisionary's jargon is replaced for revisors: "Utkast – ännu inte skickat" and "Skicka för granskning".
+- Spacer modules (`mod-spacer`) no longer get a pencil.

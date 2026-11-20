@@ -1,14 +1,23 @@
 {
-    "name": "alingsas-kommun/wpmu-revisor-frontend",
-    "description": "Simplified front-end experience for the revisor role (Revisionary) on Municipio/Modularity sites.",
+    "name": "michaelclaesson/wpmu-revisor-frontend",
+    "description": "Simplified front-end experience for the revisor role (Revisionary) on Municipio/Modularity sites: suggest-changes button, per-module pencils and return-to-page after submitting.",
     "type": "wordpress-muplugin",
+    "keywords": ["wordpress", "mu-plugin", "revisionary", "municipio", "modularity"],
+    "homepage": "https://github.com/michaelclaesson/revisionary-frontend-municipio",
     "license": "proprietary",
+    "support": {
+        "issues": "https://github.com/michaelclaesson/revisionary-frontend-municipio/issues"
+    },
     "require": {
-        "php": ">=8.0"
+        "php": ">=8.0",
+        "composer/installers": "^1.0 || ^2.0"
     },
     "autoload": {
         "psr-4": {
             "WpmuRevisorFrontend\\": "src/"
         }
+    },
+    "extra": {
+        "installer-name": "wpmu-revisor-frontend"
     }
 }
