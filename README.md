@@ -1,55 +1,69 @@
 # Revisor frontend (Municipio + Revisionary)
 
-Must-use-plugin som ger rollen `revisor` (Revisionary) en förenklad frontend-upplevelse
-på Municipio/Modularity-sajter.
+A plugin (currently installed as a must-use plugin) that gives the `revisor` role
+([Revisionary](https://wordpress.org/plugins/revisionary/)) a simplified front-end experience on
+Municipio/Modularity sites. Revisors can suggest changes to pages and modules without ever
+publishing anything themselves.
 
-## Vad den gör (bara för användare med rollen `revisor`)
+## What it does (for users with the `revisor` role only)
 
-- Döljer WordPress adminbar i frontend.
-- Flytande knappgrupp nere till höger:
-  - **Lämna förslag på ändringar** – leder till Revisionarys skapa-revision-route för aktuell sida/post.
-    Finns redan en egen osänd revision går knappen direkt dit ("Fortsätt på ditt förslag").
-    Visas bara för posttyper där revisioner är aktiverade.
-  - **Logga ut** – med bekräftelsefråga.
-- Penna i övre högra hörnet på varje Modularity-modul som hör till den aktuella sidan, med tooltip
-  (modulens typ och namn) och inringad modulyta vid hover. Övriga pennor döljs medan man hovrar en.
-  Pennorna läggs in på klientsidan eftersom Modularity fragment-cachar modulernas HTML.
-- Gul notis i toppen av sidan när sidan har moduler som redigeras separat.
-- Efter inloggning: startsidan eller sidan man kom från (aldrig wp-admin).
+- Hides the WordPress admin bar on the front end.
+- Floating button group in the bottom-right corner:
+  - **Lämna förslag på ändringar** ("Suggest changes") – leads to Revisionary's create-revision route for
+    the current page/post. If the user already has an unsent revision, the button goes straight to it
+    ("Fortsätt på ditt förslag"). Only shown for post types where revisions are enabled.
+  - **Logga ut** ("Log out") – with a confirmation prompt.
+- A pencil in the top-right corner of every Modularity module attached to the current page, with a
+  tooltip (module type and name) and an outlined module area on hover. The other pencils are hidden
+  while one is hovered. Pencils are added client-side because Modularity fragment-caches module HTML.
+- A yellow notice at the top of the page when the page has modules that are edited separately.
+- After login: the front page or the page the user came from (never wp-admin).
+- In wp-admin: hides the top bar, the side menu and a configurable set of metaboxes.
 
-## Rättigheter
+User-facing texts are in Swedish, as they are part of the site's interface.
 
-`edit_modules` och `edit_other_modules` ges i minnet (`user_has_cap`, inget skrivs till databasen) bara:
-frontend, skapa-revision-anropet i admin, samt redigering av revisorns EGEN ej publicerade revision.
-Aldrig `edit_published_*` – revisorn kan inte godkänna sina egna revisioner.
+## Capabilities
+
+`edit_modules` and `edit_other_modules` are granted in memory (`user_has_cap`, nothing is written to
+the database) only:
+
+- on the front end,
+- in the create-revision request in admin, and
+- when editing the revisor's **own** unpublished revision.
+
+`edit_published_*` is never granted, so a revisor cannot approve their own revisions.
 
 ## Installation
 
-Lägg mappen i `wp-content/mu-plugins/wpmu-revisor-frontend/`. Kräver att `mu-plugins/loader.php`
-laddar plugins i undermappar, samt Revisionary och Modularity.
+Place the folder in `wp-content/mu-plugins/wpmu-revisor-frontend/`. This requires `mu-plugins/loader.php`
+to load plugins from subdirectories, and that Revisionary and Modularity are active.
 
-## Filter
+## Filters
 
-Alla filter har prefixet `revisionary_modularity_`.
+All filters are prefixed with `revisionary_modularity_`.
 
-| Filter | Argument | Beskrivning |
+| Filter | Arguments | Description |
 |---|---|---|
-| `revisionary_modularity_hidden_metaboxes` | `string[] $ids` | Element-ID:n för metaboxar som döljs för revisorer i wp-admin (t.ex. `acf-group_64227d79a7f57`, `modularity-usage`). Ogiltiga ID-tecken filtreras bort. |
-| `revisionary_modularity_show_module_pencil` | `bool $show, WP_Post $module, array $target, int $postId` | Returnera `false` för att inte visa pennan på en modul (t.ex. `mod-spacer`). `$target` är `['url' => string, 'existing' => bool]`. |
-| `revisionary_modularity_show_suggest_button` | `bool $show, WP_Post $post, array $target` | Returnera `false` för att dölja knappen "Lämna förslag på ändringar" för en post. |
-| `revisionary_modularity_login_redirect` | `string $url, WP_User $user, string $requestedRedirectTo` | Vart revisorn skickas efter inloggning (standard: startsidan eller sidan man kom från). |
+| `revisionary_modularity_hidden_metaboxes` | `string[] $ids` | Element IDs of metaboxes hidden for revisors in wp-admin (e.g. `acf-group_64227d79a7f57`, `modularity-usage`). Invalid ID characters are stripped. |
+| `revisionary_modularity_show_module_pencil` | `bool $show, WP_Post $module, array $target, int $postId` | Return `false` to not show the pencil on a module (e.g. `mod-spacer`). `$target` is `['url' => string, 'existing' => bool]`. |
+| `revisionary_modularity_show_suggest_button` | `bool $show, WP_Post $post, array $target` | Return `false` to hide the "suggest changes" button for a post. |
+| `revisionary_modularity_login_redirect` | `string $url, WP_User $user, string $requestedRedirectTo` | Where the revisor is sent after login (default: the front page or the page the user came from). |
 
-### Exempel
+### Examples
 
 ```php
-// Dölj pennan på mellanrum och script.
+// Hide the pencil on spacers and scripts.
 add_filter('revisionary_modularity_show_module_pencil', function ($show, $module) {
     return in_array($module->post_type, ['mod-spacer', 'mod-script'], true) ? false : $show;
 }, 10, 2);
 
-// Dölj ytterligare en metabox.
+// Hide an additional metabox.
 add_filter('revisionary_modularity_hidden_metaboxes', function (array $ids) {
-    $ids[] = 'acf-group_67065157310c7'; // Inställningar lista
+    $ids[] = 'acf-group_67065157310c7'; // List settings
     return $ids;
 });
 ```
+
+## Roadmap
+
+See [ROADMAP.md](ROADMAP.md).

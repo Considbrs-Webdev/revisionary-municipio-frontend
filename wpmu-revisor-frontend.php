@@ -2,7 +2,7 @@
 
 /**
  * Plugin Name: Revisor frontend
- * Description: Förenklad frontend-upplevelse för rollen "revisor" (Revisionary): ingen adminbar, flytande knapp för att lämna förslag på ändringar och inloggning direkt till startsidan/föregående sida.
+ * Description: Simplified front-end experience for the "revisor" role (Revisionary) on Municipio/Modularity sites: no admin bar, floating "suggest changes" button, per-module pencils and login redirect to the front page or previous page.
  * Version:     0.1.0
  */
 
@@ -15,32 +15,32 @@ if (!defined('ABSPATH')) {
 const ROLE = 'revisor';
 
 /**
- * Metaboxar (element-ID:n) som döljs i wp-admin för revisorer.
- * ACF-grupperna har stabila nycklar (acf-group_<key>).
+ * Metabox element IDs that are hidden in wp-admin for revisors.
+ * ACF field groups have stable keys (acf-group_<key>).
  */
 const HIDDEN_METABOXES = [
-    'acf-group_64227d79a7f57',  // Snabblänkar
-    'acf-group_646c5d26e3359',  // Uteslut sidans titel från Google Translate
-    'acf-group_6784bb5c51d70',  // Inläggsikon
+    'acf-group_64227d79a7f57',  // Quick links
+    'acf-group_646c5d26e3359',  // Exclude page title from Google Translate
+    'acf-group_6784bb5c51d70',  // Post icon
     'modularity-shortcode',     // Modularity Shortcode
     'modularity-usage',         // Module usage
 ];
 
 /**
- * Metaboxar som ska döljas i wp-admin för revisorer (filtrerbart).
+ * Metaboxes to hide in wp-admin for revisors (filterable).
  *
- * @return string[] Element-ID:n utan inledande #.
+ * @return string[] Element IDs without a leading #.
  */
 function hiddenMetaboxes(): array
 {
     /**
-     * Filtrerar vilka metaboxar (element-ID:n) som döljs för revisorer i wp-admin.
+     * Filters which metaboxes (element IDs) are hidden for revisors in wp-admin.
      *
-     * @param string[] $ids Standardlistan, t.ex. 'acf-group_64227d79a7f57' eller 'modularity-usage'.
+     * @param string[] $ids The default list, e.g. 'acf-group_64227d79a7f57' or 'modularity-usage'.
      */
     $ids = apply_filters('revisionary_modularity_hidden_metaboxes', HIDDEN_METABOXES);
 
-    // Bara giltiga ID-tecken in i CSS:en.
+    // Only allow valid ID characters into the CSS.
     return array_values(array_filter(
         array_map('strval', (array) $ids),
         static fn(string $id): bool => (bool) preg_match('/^[A-Za-z0-9_-]+$/', $id)
@@ -48,7 +48,7 @@ function hiddenMetaboxes(): array
 }
 
 /**
- * Är nuvarande (eller angiven) användare en revisor?
+ * Is the current (or given) user a revisor?
  */
 function isRevisor(?\WP_User $user = null): bool
 {
@@ -58,26 +58,27 @@ function isRevisor(?\WP_User $user = null): bool
 }
 
 /**
- * 1. Dölj adminbaren i frontend för revisorer.
+ * 1. Hide the admin bar on the front end for revisors.
  */
 add_filter('show_admin_bar', static function ($show) {
     return isRevisor() ? false : $show;
 }, 999);
 
 /**
- * 2. Rättigheter för moduler.
+ * 2. Module capabilities.
  *
- * Revisionary försöker själv ge revisorrollen edit_modules / edit_other_modules (via
- * rvy_add_revisor_custom_caps vid init prio 99), men i en riktig request är modulernas
- * posttyper/Revisionarys konfiguration inte klara då, så rättigheterna uteblir och
- * copy_post blir false för moduler.
+ * Revisionary tries to give the revisor role edit_modules / edit_other_modules itself (via
+ * rvy_add_revisor_custom_caps at init priority 99), but in a real request the module post
+ * types / Revisionary configuration are not ready by then, so the capabilities are missing
+ * and copy_post is false for modules.
  *
- * Vi ger därför bara dessa två – i minnet, inget skrivs till databasen – och ENDAST:
- *  - i frontend (för att kunna visa pennor), och
- *  - i själva skapa-revision-anropet i admin (admin.php?page=rvy-revisions&action=revise).
- * Aldrig i övriga admin, och aldrig edit_published_*, så revisorn kan inte godkänna
- * sina egna revisioner. I admin ges de dessutom när kontrollen gäller revisorns EGEN
- * ej publicerade revision (draft-/pending-revision), så att revisionen går att redigera och spara.
+ * We therefore grant only these two, in memory (nothing is written to the database), and ONLY:
+ *  - on the front end (to be able to show pencils), and
+ *  - in the create-revision request itself in admin (admin.php?page=rvy-revisions&action=revise), and
+ *  - in admin when the check concerns the revisor's OWN unpublished revision
+ *    (draft-/pending-revision), so that the revision can be edited and saved.
+ * Never in the rest of admin, and never edit_published_*, so a revisor cannot approve
+ * their own revisions.
  */
 function isRevisionCreationRequest(): bool
 {
@@ -87,7 +88,7 @@ function isRevisionCreationRequest(): bool
 }
 
 /**
- * Är $postId en revision (Revisionary-arbetsflöde) som den givna användaren själv skapat?
+ * Is $postId a revision (Revisionary workflow) created by the given user?
  */
 function isOwnRevision(int $postId, \WP_User $user): bool
 {
@@ -107,7 +108,7 @@ add_filter('user_has_cap', static function (array $allcaps, array $caps, array $
 
     $needsModuleCaps = !is_admin() || isRevisionCreationRequest();
 
-    // I admin: bara för att redigera/spara en egen, ej publicerad revision.
+    // In admin: only to edit/save the user's own unpublished revision.
     if (!$needsModuleCaps && in_array($args[0] ?? '', ['edit_post', 'edit_module'], true)) {
         $needsModuleCaps = isOwnRevision((int) ($args[2] ?? 0), $user);
     }
@@ -121,8 +122,8 @@ add_filter('user_has_cap', static function (array $allcaps, array $caps, array $
 }, 10, 4);
 
 /**
- * Se till att "Create Revision" återanvänder användarens befintliga ej inskickade revision
- * (samma beteende som i pluginets egen route), även om inställningen inte är påslagen.
+ * Make "Create Revision" reuse the user's existing unsubmitted revision
+ * (same behaviour as the plugin's own route), even if the setting is not enabled.
  */
 add_action('rvy_init', static function () {
     if (!isRevisor() || !function_exists('rvy_retrieve_options')) {
@@ -139,8 +140,8 @@ add_action('rvy_init', static function () {
 });
 
 /**
- * 3. Efter inloggning: gå till startsidan eller sidan man kom från – aldrig wp-admin.
- *    Prioritet 1000 så att vi går före t.ex. Municipios "group url"-redirect (999).
+ * 3. After login: go to the front page or the page the user came from – never wp-admin.
+ *    Priority 1000 so we run after e.g. Municipio's "group url" redirect (999).
  */
 add_filter('login_redirect', static function ($redirectTo, $requestedRedirectTo, $user) {
     if (!($user instanceof \WP_User) || !isRevisor($user)) {
@@ -149,17 +150,17 @@ add_filter('login_redirect', static function ($redirectTo, $requestedRedirectTo,
 
     $target = is_string($requestedRedirectTo) ? $requestedRedirectTo : '';
 
-    // Ingen explicit redirect, eller den pekar på admin => startsidan.
+    // No explicit redirect, or it points to admin => front page.
     if ($target === '' || str_starts_with($target, admin_url()) || str_contains($target, 'wp-login.php')) {
         $target = home_url('/');
     }
 
     /**
-     * Filtrerar vart en revisor skickas efter inloggning.
+     * Filters where a revisor is sent after login.
      *
-     * @param string   $target               URL (startsidan, eller sidan man kom från).
-     * @param \WP_User $user                 Den inloggade revisorn.
-     * @param string   $requestedRedirectTo  Den ursprungligen begärda redirect_to-URL:en.
+     * @param string   $target               URL (the front page, or the page the user came from).
+     * @param \WP_User $user                 The logged-in revisor.
+     * @param string   $requestedRedirectTo  The originally requested redirect_to URL.
      */
     $filtered = apply_filters('revisionary_modularity_login_redirect', $target, $user, (string) $requestedRedirectTo);
 
@@ -167,8 +168,8 @@ add_filter('login_redirect', static function ($redirectTo, $requestedRedirectTo,
 }, 1000, 3);
 
 /**
- * Hitta användarens egen osända (ej inskickade/låsta) revision av en post, om den finns.
- * Samma urval som Revisionary använder för "återanvänd ej inskickad revision".
+ * Find the user's own unsent (not submitted/locked) revision of a post, if one exists.
+ * Same selection Revisionary uses for "reuse unsubmitted revision".
  */
 function findOwnDraftRevisionId(\WP_Post $post): int
 {
@@ -188,10 +189,10 @@ function findOwnDraftRevisionId(\WP_Post $post): int
 }
 
 /**
- * Vart ska revisorn skickas för att lämna förslag på ändringar i $post?
- *  - Finns en egen osänd revision: direkt till den (Revisionary tillåter bara en pågående revision per post).
- *  - Annars, om revision får skapas: Revisionarys egen skapa-route.
- *  - Annars null (t.ex. någon annan har en pågående revision, eller revisionen är inskickad/låst).
+ * Where should the revisor be sent to suggest changes to $post?
+ *  - If an own unsent revision exists: straight to it (Revisionary allows only one revision in progress per post).
+ *  - Otherwise, if a revision may be created: Revisionary's own create route.
+ *  - Otherwise null (e.g. someone else has a revision in progress, or the revision is submitted/locked).
  *
  * @return array{url: string, existing: bool}|null
  */
@@ -222,9 +223,9 @@ function revisionTarget(\WP_Post $post): ?array
 }
 
 /**
- * 4. Flytande knappgrupp: "Lämna förslag på ändringar" (där revisioner är aktiverade)
- *    och "Logga ut" (alltid, med bekräftelsefråga).
- *    Förslagsknappen använder samma URL som Revisionarys adminbar-knapp (rvy_creation_action_url).
+ * 4. Floating button group: "Lämna förslag på ändringar" (where revisions are enabled)
+ *    and "Logga ut" (always, with a confirmation prompt).
+ *    The suggest button uses the same URL as Revisionary's admin bar button (rvy_creation_action_url).
  */
 add_action('wp_footer', static function () {
     if (!isRevisor()) {
@@ -242,10 +243,10 @@ add_action('wp_footer', static function () {
         && !(function_exists('rvy_is_supported_post_type') && !rvy_is_supported_post_type($post->post_type))
         && ($target = revisionTarget($post))
         /**
-         * Styr om knappen "Lämna förslag på ändringar" visas för en post.
+         * Controls whether the "suggest changes" button is shown for a post.
          *
-         * @param bool     $show   Standard true.
-         * @param \WP_Post $post   Sidan/posten som visas.
+         * @param bool     $show   Default true.
+         * @param \WP_Post $post   The page/post being viewed.
          * @param array    $target ['url' => string, 'existing' => bool]
          */
         && apply_filters('revisionary_modularity_show_suggest_button', true, $post, $target)
@@ -283,7 +284,7 @@ add_action('wp_footer', static function () {
             gap: 10px;
             align-items: center;
         }
-        /* !important: temats länkstilar ska inte kunna göra knapparna genomskinliga */
+        /* !important: the theme's link styles must not be able to make the buttons transparent */
         .revisor-buttons .revisor-buttons__btn {
             display: inline-block !important;
             padding: 14px 22px !important;
@@ -323,18 +324,17 @@ add_action('wp_footer', static function () {
 });
 
 /**
- * 5. Moduler: penna i modulens övre högra hörn (med tooltip + inringad yta vid hover)
- *    som leder till "Lämna förslag på ändringar" för just den modulen.
+ * 5. Modules: a pencil in the module's top-right corner (with tooltip + outlined area on hover)
+ *    that leads to "suggest changes" for that specific module.
  *
- *    Modularity fragment-cachar modulernas HTML (standard 7 dagar, delad mellan användare med
- *    samma roller). Pennans URL innehåller dessutom en användarbunden nonce. Därför injiceras
- *    pennorna på klientsidan: JS letar upp modul-ID:n i klassnamnen (modularity-mod-xxx-123),
- *    frågar ett frontend-endpoint efter URL:er för just den här användaren och lägger in pennorna.
- */
-/*
- * Endpoint i frontend-kontext (inte admin-ajax): Revisionary lägger revisorrollens
- * rättigheter för custom post types (edit_modules m.fl.) så att copy_post fungerar i
- * frontend, men inte i admin-ajax. Anropet är aldrig cachat.
+ *    Modularity fragment-caches module HTML (7 days by default, shared between users with the
+ *    same roles). The pencil URL also contains a user-bound nonce. The pencils are therefore
+ *    injected client-side: JS finds module IDs in the class names (modularity-mod-xxx-123),
+ *    asks a front-end endpoint for URLs for the current user and adds the pencils.
+ *
+ *    The endpoint runs in front-end context (not admin-ajax): Revisionary's capabilities for
+ *    custom post types are not applied in admin-ajax, so copy_post would fail there.
+ *    The request is never cached.
  */
 add_action('template_redirect', static function () {
     if (!isset($_GET['revisionary_modularity_module_urls'])) {
@@ -350,8 +350,8 @@ add_action('template_redirect', static function () {
     $ids = array_slice(array_unique(array_map('intval', explode(',', (string) ($_GET['ids'] ?? '')))), 0, 200);
     $urls = [];
 
-    // Bara moduler som är knutna till den aktuella sidan/posten (post-meta 'modularity-modules').
-    // Globala moduler (t.ex. sidfotsscript som ligger i mallar/optioner) ska inte kunna revideras härifrån.
+    // Only modules attached to the current page/post (post meta 'modularity-modules').
+    // Global modules (e.g. footer scripts stored in templates/options) must not be revisable from here.
     $postId = (int) ($_GET['post'] ?? 0);
     $attached = [];
 
@@ -383,12 +383,12 @@ add_action('template_redirect', static function () {
         }
 
         /**
-         * Styr om en modul får en penna ("Lämna förslag på ändringar").
+         * Controls whether a module gets a pencil ("suggest changes").
          *
-         * @param bool     $show   Standard true.
-         * @param \WP_Post $module Modulposten (t.ex. post_type 'mod-spacer').
+         * @param bool     $show   Default true.
+         * @param \WP_Post $module The module post (e.g. post_type 'mod-spacer').
          * @param array    $target ['url' => string, 'existing' => bool]
-         * @param int      $postId Sidan/posten modulen visas på.
+         * @param int      $postId The page/post the module is displayed on.
          */
         if (!apply_filters('revisionary_modularity_show_module_pencil', true, $module, $target, $postId)) {
             continue;
@@ -489,7 +489,7 @@ add_action('wp_footer', static function () {
 }, 5);
 
 /**
- * CSS för modulpennan (laddas på alla frontend-sidor för revisorer).
+ * CSS for the module pencil (loaded on all front-end pages for revisors).
  */
 add_action('wp_head', static function () {
     if (!isRevisor()) {
@@ -498,7 +498,7 @@ add_action('wp_head', static function () {
 
     ?>
     <style>
-        /* Modulens wrapper måste vara positioneringskontext för pennan */
+        /* The module wrapper must be a positioning context for the pencil */
         :has(> .revisor-module-edit) { position: relative; }
 
         .revisor-module-edit {
@@ -526,7 +526,7 @@ add_action('wp_head', static function () {
             color: #fff !important;
         }
 
-        /* Dölj alla andra pennor medan man hovrar/fokuserar en */
+        /* Hide all other pencils while hovering/focusing one */
         body:has(.revisor-module-edit:hover) .revisor-module-edit:not(:hover),
         body:has(.revisor-module-edit:focus-visible) .revisor-module-edit:not(:focus-visible) {
             opacity: 0 !important;
@@ -555,7 +555,7 @@ add_action('wp_head', static function () {
         .revisor-module-edit:hover::after,
         .revisor-module-edit:focus-visible::after { opacity: 1; }
 
-        /* Ringa in hela modulens yta när man hovrar/fokuserar pennan */
+        /* Outline the whole module area when hovering/focusing the pencil */
         :has(> .revisor-module-edit:hover),
         :has(> .revisor-module-edit:focus-visible) {
             outline: 3px dashed #e6c200;
@@ -568,10 +568,10 @@ add_action('wp_head', static function () {
 });
 
 /**
- * 7. Dölj toppbaren och sidomenyn i wp-admin för revisorer.
+ * 7. Hide the top bar and the side menu in wp-admin for revisors.
  *
- *    Detta är en förenkling av gränssnittet, inte en säkerhetsåtgärd: sidorna går fortfarande
- *    att nå med direkta URL:er och rättigheterna styr vad som faktiskt är tillåtet.
+ *    This simplifies the interface; it is not a security measure: pages can still be reached
+ *    via direct URLs and capabilities decide what is actually allowed.
  */
 add_action('admin_head', static function () {
     if (!isRevisor()) {
@@ -584,7 +584,7 @@ add_action('admin_head', static function () {
         #adminmenumain { display: none !important; }
         html.wp-toolbar { padding-top: 0 !important; }
 
-        /* Metaboxar som revisorer inte behöver se (dolda med CSS, värdena skickas fortfarande med oförändrade) */
+        /* Metaboxes revisors do not need to see (hidden with CSS, values are still submitted unchanged) */
         <?php echo implode(",\n        ", array_map(static fn(string $id): string => '#' . $id, hiddenMetaboxes())); ?> { display: none !important; }
         #wpcontent,
         #wpfooter,
@@ -596,7 +596,7 @@ add_action('admin_head', static function () {
     <?php
 });
 
-// Visa inte heller adminbaren i admin (filtret ovan gäller redan frontend; här även admin).
+// Also hide the admin bar inside admin (the filter above covers the front end; this one runs last).
 add_filter('show_admin_bar', static function ($show) {
     return isRevisor() ? false : $show;
 }, 1000);
