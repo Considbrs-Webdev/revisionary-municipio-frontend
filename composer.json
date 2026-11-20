@@ -1,0 +1,14 @@
+{
+    "name": "alingsas-kommun/wpmu-revisor-frontend",
+    "description": "Simplified front-end experience for the revisor role (Revisionary) on Municipio/Modularity sites.",
+    "type": "wordpress-muplugin",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "WpmuRevisorFrontend\\": "src/"
+        }
+    }
+}

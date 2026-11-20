@@ -1,0 +1,115 @@
+<?php
+
+namespace WpmuRevisorFrontend\Admin;
+
+use WpmuRevisorFrontend\Navigation\SubmitReturn;
+use WpmuRevisorFrontend\Support\Revisor;
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+/**
+ * Simplified wp-admin for revisors.
+ */
+final class AdminChrome
+{
+    /**
+     * Metabox element IDs that are hidden in wp-admin for revisors.
+     * ACF field groups have stable keys (acf-group_<key>).
+     */
+    private const HIDDEN_METABOXES = [
+        'acf-group_64227d79a7f57',  // Quick links
+        'acf-group_646c5d26e3359',  // Exclude page title from Google Translate
+        'acf-group_6784bb5c51d70',  // Post icon
+        'modularity-shortcode',     // Modularity Shortcode
+        'modularity-usage',         // Module usage
+    ];
+
+    public function register(): void
+    {
+        add_filter('show_admin_bar', [$this, 'hideAdminBar'], 999);
+        // Also inside admin (the filter above covers the front end; this one runs last).
+        add_filter('show_admin_bar', [$this, 'hideAdminBar'], 1000);
+        add_action('admin_head', [$this, 'printStyles']);
+        add_action('in_admin_header', [$this, 'printBackBar']);
+    }
+
+    /**
+     * Hide the admin bar for revisors.
+     */
+    public function hideAdminBar($show)
+    {
+        return Revisor::isRevisor() ? false : $show;
+    }
+
+    /**
+     * Hide the top bar and the side menu in wp-admin for revisors.
+     *
+     * This simplifies the interface; it is not a security measure: pages can still be reached
+     * via direct URLs and capabilities decide what is actually allowed.
+     */
+    public function printStyles(): void
+    {
+        if (!Revisor::isRevisor()) {
+            return;
+        }
+
+        ?>
+        <style>
+            #wpadminbar,
+            #adminmenumain { display: none !important; }
+            html.wp-toolbar { padding-top: 0 !important; }
+
+            /* Metaboxes revisors do not need to see (hidden with CSS, values are still submitted unchanged) */
+            <?php echo implode(",\n        ", array_map(static fn(string $id): string => '#' . $id, self::hiddenMetaboxes())); ?> { display: none !important; }
+            #wpcontent,
+            #wpfooter,
+            .auto-fold #wpcontent,
+            .auto-fold #wpfooter,
+            .folded #wpcontent,
+            .folded #wpfooter { margin-left: 0 !important; }
+        </style>
+        <?php
+    }
+
+    /**
+     * "Back to the page" bar at the top of every admin screen for revisors.
+     */
+    public function printBackBar(): void
+    {
+        if (!Revisor::isRevisor()) {
+            return;
+        }
+
+        $postId = isset($_GET['post']) ? absint($_GET['post']) : 0;
+        $url = $postId ? SubmitReturn::returnUrlForRevision($postId) : (SubmitReturn::returnUrlFromCookie() ?: home_url('/'));
+
+        ?>
+        <div style="background:#fff;border-bottom:1px solid #c3c4c7;padding:10px 20px;margin:0 0 10px -20px;">
+            <a href="<?php echo esc_url($url); ?>" class="button button-secondary">&larr; <?php echo esc_html__('Tillbaka till sidan', 'wpmu-revisor-frontend'); ?></a>
+        </div>
+        <?php
+    }
+
+    /**
+     * Metaboxes to hide in wp-admin for revisors (filterable).
+     *
+     * @return string[] Element IDs without a leading #.
+     */
+    private static function hiddenMetaboxes(): array
+    {
+        /**
+         * Filters which metaboxes (element IDs) are hidden for revisors in wp-admin.
+         *
+         * @param string[] $ids The default list, e.g. 'acf-group_64227d79a7f57' or 'modularity-usage'.
+         */
+        $ids = apply_filters('revisionary_modularity_hidden_metaboxes', self::HIDDEN_METABOXES);
+
+        // Only allow valid ID characters into the CSS.
+        return array_values(array_filter(
+            array_map('strval', (array) $ids),
+            static fn(string $id): bool => (bool) preg_match('/^[A-Za-z0-9_-]+$/', $id)
+        ));
+    }
+}

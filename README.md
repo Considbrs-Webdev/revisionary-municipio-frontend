@@ -33,6 +33,23 @@ the database) only:
 
 `edit_published_*` is never granted, so a revisor cannot approve their own revisions.
 
+## Structure
+
+PSR-4 autoloaded (`WpmuRevisorFrontend\` → `src/`). Composer's `vendor/autoload.php` is used if present,
+otherwise a small fallback autoloader in the main file. Each feature is a class with a `register()` method
+that adds its hooks; `Plugin::boot()` registers them all.
+
+| Class | Responsibility |
+|---|---|
+| `Support\Revisor` | The `revisor` role check |
+| `Support\Capabilities` | In-memory module capabilities, reuse of unsent revisions |
+| `Revisions\RevisionFinder` | Own draft / pending revisions, create-revision target URL |
+| `Admin\AdminChrome` | Hides admin bar, menu and metaboxes; "back to the page" bar |
+| `Auth\LoginRedirect` | Redirect after login |
+| `Frontend\FloatingButtons` | Suggest / pending status / log out buttons |
+| `Frontend\ModulePencils` | Per-module pencils and their URL endpoint |
+| `Navigation\SubmitReturn` | Return page cookie, redirect and banner after submitting |
+
 ## Installation
 
 Place the folder in `wp-content/mu-plugins/wpmu-revisor-frontend/`. This requires `mu-plugins/loader.php`
