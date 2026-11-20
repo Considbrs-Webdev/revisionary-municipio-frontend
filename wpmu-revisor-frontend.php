@@ -15,6 +15,18 @@ if (!defined('ABSPATH')) {
 const ROLE = 'revisor';
 
 /**
+ * Metaboxar (element-ID:n) som döljs i wp-admin för revisorer.
+ * ACF-grupperna har stabila nycklar (acf-group_<key>).
+ */
+const HIDDEN_METABOXES = [
+    'acf-group_64227d79a7f57',  // Snabblänkar
+    'acf-group_646c5d26e3359',  // Uteslut sidans titel från Google Translate
+    'acf-group_6784bb5c51d70',  // Inläggsikon
+    'modularity-shortcode',     // Modularity Shortcode
+    'modularity-usage',         // Module usage
+];
+
+/**
  * Är nuvarande (eller angiven) användare en revisor?
  */
 function isRevisor(?\WP_User $user = null): bool
@@ -521,6 +533,9 @@ add_action('admin_head', static function () {
         #wpadminbar,
         #adminmenumain { display: none !important; }
         html.wp-toolbar { padding-top: 0 !important; }
+
+        /* Metaboxar som revisorer inte behöver se (dolda med CSS, värdena skickas fortfarande med oförändrade) */
+        <?php echo implode(",\n        ", array_map(static fn(string $id): string => '#' . $id, HIDDEN_METABOXES)); ?> { display: none !important; }
         #wpcontent,
         #wpfooter,
         .auto-fold #wpcontent,
