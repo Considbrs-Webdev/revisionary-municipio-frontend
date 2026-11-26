@@ -75,7 +75,7 @@ git push origin X.Y.Z
 Title `vX.Y.Z`, body is the changelog entry verbatim (starting with `## [X.Y.Z] - date`).
 
 ```bash
-gh release create X.Y.Z --repo michaelclaesson/revisionary-frontend-municipio \
+gh release create X.Y.Z --repo Considbrs-Webdev/revisionary-municipio-frontend \
   --title "vX.Y.Z" \
   --notes "$(cat <<'EOF2'
 ## [X.Y.Z] - YYYY-MM-DD

@@ -54,17 +54,32 @@ that adds its hooks; `Plugin::boot()` registers them all.
 
 ## Composer
 
-The package requires [Revisionary](https://wordpress.org/plugins/revisionary/) through
-[WPackagist](https://wpackagist.org) (`wpackagist-plugin/revisionary`). Composer ignores `repositories`
-declared by dependencies, so the consuming project must add the WPackagist repository itself:
+Package: `considbrs-webdev/revisionary-municipio-frontend` (type `wordpress-muplugin`, MIT). It requires
+[Revisionary](https://wordpress.org/plugins/revisionary/) through [WPackagist](https://wpackagist.org)
+(`wpackagist-plugin/revisionary`). Composer ignores `repositories` declared by dependencies, so the
+consuming project must provide the WPackagist repository itself, and `composer/installers` must map
+`type:wordpress-muplugin` to `wp-content/mu-plugins/{$name}` (Municipio deployments already do both).
+
+Add it to the site's `composer.local.json` (or `composer.json`):
+
+```json
+{
+  "require": {
+    "considbrs-webdev/revisionary-municipio-frontend": "^1.0"
+  }
+}
+```
+
+Until the package is registered on Packagist, add the repository as a VCS source:
 
 ```json
 "repositories": [
-    { "type": "composer", "url": "https://wpackagist.org", "only": ["wpackagist-plugin/*"] }
+  { "type": "vcs", "url": "https://github.com/Considbrs-Webdev/revisionary-municipio-frontend" }
 ]
 ```
 
-Modularity (Municipio) is not available on WPackagist and must be installed separately.
+The package installs into `wp-content/mu-plugins/wpmu-revisor-frontend/` (`extra.installer-name`), which
+`mu-plugins/loader.php` loads. Modularity (Municipio) is not on WPackagist and must be installed separately.
 
 ## Installation
 
