@@ -5,6 +5,14 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-11-26
+
+### Changed
+
+- The plugin is now named "Revisionary Municipio Frontend", matching the package and repository name.
+- The text domain is now `revisionary-municipio-frontend` (the plugin slug and package name).
+- Source strings are now in English, with a complete Swedish (`sv_SE`) translation in `languages/`, including the plugin name and description. Swedish sites see the same texts as before.
+
 ## [1.1.0] - 2026-11-26
 
 ### Changed

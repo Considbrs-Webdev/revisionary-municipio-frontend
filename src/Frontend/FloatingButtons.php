@@ -31,7 +31,7 @@ final class FloatingButtons
         }
 
         $suggestUrl = '';
-        $suggestLabel = __('Lämna förslag på ändringar', 'wpmu-revisor-frontend');
+        $suggestLabel = __('Suggest changes', 'revisionary-municipio-frontend');
         $post = is_singular() ? get_post() : null;
         $pending = null;
 
@@ -63,19 +63,19 @@ final class FloatingButtons
             $suggestUrl = $target['url'];
 
             if ($target['existing']) {
-                $suggestLabel = __('Fortsätt på ditt förslag', 'wpmu-revisor-frontend');
+                $suggestLabel = __('Continue your suggestion', 'revisionary-municipio-frontend');
             }
         }
 
         $logoutUrl = wp_logout_url(home_url('/'));
-        $confirmText = __('Är du säker på att du vill logga ut?', 'wpmu-revisor-frontend');
+        $confirmText = __('Are you sure you want to log out?', 'revisionary-municipio-frontend');
 
         ?>
         <?php if ($pending) :
             $pendingText = $pending['own']
-                ? __('Ditt förslag väntar på granskning', 'wpmu-revisor-frontend')
-                : __('Ett förslag väntar på granskning', 'wpmu-revisor-frontend');
-            $pendingHint = __('Du kan lämna ett nytt förslag när det har granskats.', 'wpmu-revisor-frontend');
+                ? __('Your suggestion is waiting for review', 'revisionary-municipio-frontend')
+                : __('A suggestion is waiting for review', 'revisionary-municipio-frontend');
+            $pendingHint = __('You can submit a new suggestion once it has been reviewed.', 'revisionary-municipio-frontend');
             ?>
             <div class="revisor-pending-border" aria-hidden="true"></div>
         <?php endif; ?>
@@ -92,7 +92,7 @@ final class FloatingButtons
             <a class="revisor-buttons__btn revisor-buttons__btn--secondary"
                href="<?php echo esc_url($logoutUrl); ?>"
                onclick="return confirm(<?php echo esc_attr(wp_json_encode($confirmText)); ?>);">
-                <?php echo esc_html__('Logga ut', 'wpmu-revisor-frontend'); ?>
+                <?php echo esc_html__('Log out', 'revisionary-municipio-frontend'); ?>
             </a>
         </div>
         <style>

@@ -20,7 +20,9 @@ publishing anything themselves.
 - After login: the front page or the page the user came from (never wp-admin).
 - In wp-admin: hides the top bar, the side menu and a configurable set of metaboxes.
 
-User-facing texts are in Swedish, as they are part of the site's interface.
+Source strings are in English; a Swedish translation (`sv_SE`) is included in `languages/`. The text domain is
+`revisionary-municipio-frontend`, the same as the plugin slug and the package name. Regenerate the template with
+`xgettext` and compile the `.mo` file with `msgfmt` after changing any strings.
 
 ## Capabilities
 

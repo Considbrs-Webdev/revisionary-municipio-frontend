@@ -137,12 +137,12 @@ final class ModulePencils
         $config = [
             'endpoint' => home_url('/'),
             'postId' => is_singular() ? (int) get_queried_object_id() : 0,
-            'label' => __('Lämna förslag på ändringar', 'wpmu-revisor-frontend'),
-            'labelContinue' => __('Fortsätt på ditt förslag', 'wpmu-revisor-frontend'),
-            'labelPendingOwn' => __('Ditt förslag väntar på granskning', 'wpmu-revisor-frontend'),
-            'labelPendingOther' => __('Ett förslag väntar på granskning', 'wpmu-revisor-frontend'),
-            'hintPending' => __('Du kan lämna ett nytt förslag när det har granskats.', 'wpmu-revisor-frontend'),
-            'notice' => __('Den här sidan har moduler vars innehåll redigeras separat från sidan. Håll över en modul och klicka på pennan för att lämna förslag på ändringar i den.', 'wpmu-revisor-frontend'),
+            'label' => __('Suggest changes', 'revisionary-municipio-frontend'),
+            'labelContinue' => __('Continue your suggestion', 'revisionary-municipio-frontend'),
+            'labelPendingOwn' => __('Your suggestion is waiting for review', 'revisionary-municipio-frontend'),
+            'labelPendingOther' => __('A suggestion is waiting for review', 'revisionary-municipio-frontend'),
+            'hintPending' => __('You can submit a new suggestion once it has been reviewed.', 'revisionary-municipio-frontend'),
+            'notice' => __('This page has modules whose content is edited separately from the page. Hover over a module and click the pencil to suggest changes to it.', 'revisionary-municipio-frontend'),
         ];
 
         ?>

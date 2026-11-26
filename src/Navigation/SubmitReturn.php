@@ -108,8 +108,8 @@ final class SubmitReturn
 
         ?>
         <div id="rvy-submitted-notice" role="status" style="position:fixed;top:0;left:0;right:0;z-index:100000;background:#e6f4ea;color:#14532d;border-bottom:2px solid #2e7d32;padding:14px 48px 14px 20px;font:600 16px/1.4 system-ui,sans-serif;text-align:center;">
-            <?php echo esc_html__('Tack! Ditt förslag är inskickat för granskning. Inget publiceras förrän en redaktör har godkänt det.', 'wpmu-revisor-frontend'); ?>
-            <button type="button" aria-label="<?php echo esc_attr__('Stäng', 'wpmu-revisor-frontend'); ?>" onclick="this.parentNode.remove()" style="position:absolute;right:14px;top:8px;background:none;border:0;font-size:24px;cursor:pointer;color:inherit;">&times;</button>
+            <?php echo esc_html__('Thank you! Your suggestion has been submitted for review. Nothing is published until an editor has approved it.', 'revisionary-municipio-frontend'); ?>
+            <button type="button" aria-label="<?php echo esc_attr__('Close', 'revisionary-municipio-frontend'); ?>" onclick="this.parentNode.remove()" style="position:absolute;right:14px;top:8px;background:none;border:0;font-size:24px;cursor:pointer;color:inherit;">&times;</button>
         </div>
         <script>
             (function () {

@@ -1,0 +1,121 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR Considbrs Webdev
+# This file is distributed under the same license as the Revisionary Municipio Frontend package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Revisionary Municipio Frontend 1.2.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-26 18:35+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/Frontend/ModulePencils.php:140 src/Frontend/FloatingButtons.php:34
+msgid "Suggest changes"
+msgstr ""
+
+#: src/Frontend/ModulePencils.php:141 src/Frontend/UnsentChangesBar.php:46
+#: src/Frontend/FloatingButtons.php:66
+msgid "Continue your suggestion"
+msgstr ""
+
+#: src/Frontend/ModulePencils.php:142 src/Frontend/FloatingButtons.php:76
+msgid "Your suggestion is waiting for review"
+msgstr ""
+
+#: src/Frontend/ModulePencils.php:143 src/Frontend/FloatingButtons.php:77
+msgid "A suggestion is waiting for review"
+msgstr ""
+
+#: src/Frontend/ModulePencils.php:144 src/Frontend/FloatingButtons.php:78
+msgid "You can submit a new suggestion once it has been reviewed."
+msgstr ""
+
+#: src/Frontend/ModulePencils.php:145
+msgid ""
+"This page has modules whose content is edited separately from the page. "
+"Hover over a module and click the pencil to suggest changes to it."
+msgstr ""
+
+#: src/Frontend/UnsentChangesBar.php:44
+msgid "You have unsent changes on this page."
+msgstr ""
+
+#: src/Frontend/UnsentChangesBar.php:45
+msgid "Others cannot see them until you have submitted them for review."
+msgstr ""
+
+#: src/Frontend/UnsentChangesBar.php:48
+msgid "Preview"
+msgstr ""
+
+#: src/Frontend/FloatingButtons.php:71
+msgid "Are you sure you want to log out?"
+msgstr ""
+
+#: src/Frontend/FloatingButtons.php:95
+msgid "Log out"
+msgstr ""
+
+#: src/Admin/EditorGuidance.php:34
+msgid "Draft – not yet sent"
+msgstr ""
+
+#: src/Admin/EditorGuidance.php:35
+msgid "Not sent"
+msgstr ""
+
+#: src/Admin/EditorGuidance.php:36
+msgid "Submit for review"
+msgstr ""
+
+#: src/Admin/EditorGuidance.php:64
+msgid "Your suggestion has been submitted and is waiting for review."
+msgstr ""
+
+#: src/Admin/EditorGuidance.php:65
+msgid "Nothing is published until an editor has approved it."
+msgstr ""
+
+#: src/Admin/EditorGuidance.php:67
+msgid "You are suggesting changes."
+msgstr ""
+
+#: src/Admin/EditorGuidance.php:68
+msgid ""
+"Nothing is published until an editor has approved it. Saving is not enough: "
+"click Submit for review when you are done."
+msgstr ""
+
+#: src/Admin/EditorGuidance.php:73
+msgid "Preview your suggestion"
+msgstr ""
+
+#: src/Admin/AdminChrome.php:90
+msgid "Back to the page"
+msgstr ""
+
+#: src/Navigation/SubmitReturn.php:111
+msgid ""
+"Thank you! Your suggestion has been submitted for review. Nothing is "
+"published until an editor has approved it."
+msgstr ""
+
+#: src/Navigation/SubmitReturn.php:112
+msgid "Close"
+msgstr ""
+
+#. Plugin header
+msgid "Revisionary Municipio Frontend"
+msgstr ""
+
+#. Plugin header
+msgid "Simplified front-end experience for the \"revisor\" role (Revisionary) on Municipio/Modularity sites: no admin bar, floating \"suggest changes\" button, per-module pencils and login redirect to the front page or previous page."
+msgstr ""

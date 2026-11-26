@@ -1,0 +1,81 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Revisionary Municipio Frontend 1.2.0\n"
+"Language: sv_SE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Revisionary Municipio Frontend"
+msgstr "Revisionary Municipio Frontend"
+
+msgid "Simplified front-end experience for the \"revisor\" role (Revisionary) on Municipio/Modularity sites: no admin bar, floating \"suggest changes\" button, per-module pencils and login redirect to the front page or previous page."
+msgstr "Förenklad frontend-upplevelse för rollen \"revisor\" (Revisionary) på Municipio/Modularity-sajter: ingen adminbar, flytande knapp för att lämna förslag på ändringar, pennor per modul och omdirigering efter inloggning till startsidan eller föregående sida."
+
+msgid "Suggest changes"
+msgstr "Lämna förslag på ändringar"
+
+msgid "Continue your suggestion"
+msgstr "Fortsätt på ditt förslag"
+
+msgid "Your suggestion is waiting for review"
+msgstr "Ditt förslag väntar på granskning"
+
+msgid "A suggestion is waiting for review"
+msgstr "Ett förslag väntar på granskning"
+
+msgid "You can submit a new suggestion once it has been reviewed."
+msgstr "Du kan lämna ett nytt förslag när det har granskats."
+
+msgid "This page has modules whose content is edited separately from the page. Hover over a module and click the pencil to suggest changes to it."
+msgstr "Den här sidan har moduler vars innehåll redigeras separat från sidan. Håll över en modul och klicka på pennan för att lämna förslag på ändringar i den."
+
+msgid "You have unsent changes on this page."
+msgstr "Du har osända ändringar på den här sidan."
+
+msgid "Others cannot see them until you have submitted them for review."
+msgstr "De syns inte för andra förrän du skickat dem för granskning."
+
+msgid "Preview"
+msgstr "Förhandsgranska"
+
+msgid "Are you sure you want to log out?"
+msgstr "Är du säker på att du vill logga ut?"
+
+msgid "Log out"
+msgstr "Logga ut"
+
+msgid "Draft – not yet sent"
+msgstr "Utkast – ännu inte skickat"
+
+msgid "Not sent"
+msgstr "Ej skickat"
+
+msgid "Submit for review"
+msgstr "Skicka för granskning"
+
+msgid "Your suggestion has been submitted and is waiting for review."
+msgstr "Ditt förslag är skickat och väntar på granskning."
+
+msgid "Nothing is published until an editor has approved it."
+msgstr "Inget publiceras förrän en redaktör har godkänt det."
+
+msgid "You are suggesting changes."
+msgstr "Du föreslår ändringar."
+
+msgid "Nothing is published until an editor has approved it. Saving is not enough: click Submit for review when you are done."
+msgstr "Inget publiceras förrän en redaktör har godkänt det. Att spara räcker inte: klicka på Skicka för granskning när du är klar."
+
+msgid "Preview your suggestion"
+msgstr "Förhandsgranska ditt förslag"
+
+msgid "Back to the page"
+msgstr "Tillbaka till sidan"
+
+msgid "Thank you! Your suggestion has been submitted for review. Nothing is published until an editor has approved it."
+msgstr "Tack! Ditt förslag är inskickat för granskning. Inget publiceras förrän en redaktör har godkänt det."
+
+msgid "Close"
+msgstr "Stäng"
+

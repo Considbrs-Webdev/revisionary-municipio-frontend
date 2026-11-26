@@ -22,13 +22,19 @@ final class Plugin
 {
     private static bool $booted = false;
 
-    public static function boot(): void
+    public const TEXT_DOMAIN = 'revisionary-municipio-frontend';
+
+    public static function boot(string $pluginFile): void
     {
         if (self::$booted) {
             return;
         }
 
         self::$booted = true;
+
+        add_action('init', static function () use ($pluginFile): void {
+            load_plugin_textdomain(self::TEXT_DOMAIN, false, dirname(plugin_basename($pluginFile)) . '/languages');
+        });
 
         foreach (self::features() as $feature) {
             $feature->register();

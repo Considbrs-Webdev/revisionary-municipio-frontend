@@ -87,7 +87,7 @@ final class AdminChrome
 
         ?>
         <div style="background:#fff;border-bottom:1px solid #c3c4c7;padding:10px 20px;margin:0 0 10px -20px;">
-            <a href="<?php echo esc_url($url); ?>" class="button button-secondary">&larr; <?php echo esc_html__('Tillbaka till sidan', 'wpmu-revisor-frontend'); ?></a>
+            <a href="<?php echo esc_url($url); ?>" class="button button-secondary">&larr; <?php echo esc_html__('Back to the page', 'revisionary-municipio-frontend'); ?></a>
         </div>
         <?php
     }

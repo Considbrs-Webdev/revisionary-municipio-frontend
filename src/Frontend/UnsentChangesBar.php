@@ -41,11 +41,11 @@ final class UnsentChangesBar
 
         ?>
         <div class="revisor-unsent-bar" role="status">
-            <span><strong><?php echo esc_html__('Du har osända ändringar på den här sidan.', 'wpmu-revisor-frontend'); ?></strong>
-                <?php echo esc_html__('De syns inte för andra förrän du skickat dem för granskning.', 'wpmu-revisor-frontend'); ?></span>
-            <a href="<?php echo esc_url($target['url']); ?>"><?php echo esc_html__('Fortsätt på ditt förslag', 'wpmu-revisor-frontend'); ?></a>
+            <span><strong><?php echo esc_html__('You have unsent changes on this page.', 'revisionary-municipio-frontend'); ?></strong>
+                <?php echo esc_html__('Others cannot see them until you have submitted them for review.', 'revisionary-municipio-frontend'); ?></span>
+            <a href="<?php echo esc_url($target['url']); ?>"><?php echo esc_html__('Continue your suggestion', 'revisionary-municipio-frontend'); ?></a>
             <?php if ($previewUrl !== '') : ?>
-                <a href="<?php echo esc_url($previewUrl); ?>"><?php echo esc_html__('Förhandsgranska', 'wpmu-revisor-frontend'); ?></a>
+                <a href="<?php echo esc_url($previewUrl); ?>"><?php echo esc_html__('Preview', 'revisionary-municipio-frontend'); ?></a>
             <?php endif; ?>
         </div>
         <style>

@@ -15,28 +15,27 @@ if (!defined('ABSPATH')) {
  */
 final class EditorGuidance
 {
-    /**
-     * Revisionary msgid => plain wording (only for revisors).
-     */
-    private const LABELS = [
-        'Unsubmitted Revision' => 'Utkast – ännu inte skickat',
-        'Not Submitted' => 'Ej skickat',
-        'Submit Revision' => 'Skicka för granskning',
-    ];
-
     public function register(): void
     {
         add_filter('gettext', [$this, 'plainLabels'], 10, 3);
         add_action('admin_notices', [$this, 'printNotice']);
     }
 
+    /**
+     * Replace Revisionary's jargon with plain wording (only for revisors). Matches on Revisionary's original msgid.
+     */
     public function plainLabels($translation, $text, $domain)
     {
-        if ($domain !== 'revisionary' || !isset(self::LABELS[$text]) || !Revisor::isRevisor()) {
+        if ($domain !== 'revisionary' || !Revisor::isRevisor()) {
             return $translation;
         }
 
-        return __(self::LABELS[$text], 'wpmu-revisor-frontend');
+        return match ($text) {
+            'Unsubmitted Revision' => __('Draft – not yet sent', 'revisionary-municipio-frontend'),
+            'Not Submitted' => __('Not sent', 'revisionary-municipio-frontend'),
+            'Submit Revision' => __('Submit for review', 'revisionary-municipio-frontend'),
+            default => $translation,
+        };
     }
 
     public function printNotice(): void
@@ -62,16 +61,16 @@ final class EditorGuidance
         <div class="notice <?php echo $submitted ? 'notice-success' : 'notice-warning'; ?>" style="padding:12px 14px;">
             <p style="font-size:14px;margin:0 0 6px;">
                 <?php if ($submitted) : ?>
-                    <strong><?php echo esc_html__('Ditt förslag är skickat och väntar på granskning.', 'wpmu-revisor-frontend'); ?></strong>
-                    <?php echo esc_html__('Inget publiceras förrän en redaktör har godkänt det.', 'wpmu-revisor-frontend'); ?>
+                    <strong><?php echo esc_html__('Your suggestion has been submitted and is waiting for review.', 'revisionary-municipio-frontend'); ?></strong>
+                    <?php echo esc_html__('Nothing is published until an editor has approved it.', 'revisionary-municipio-frontend'); ?>
                 <?php else : ?>
-                    <strong><?php echo esc_html__('Du föreslår ändringar.', 'wpmu-revisor-frontend'); ?></strong>
-                    <?php echo esc_html__('Inget publiceras förrän en redaktör har godkänt det. Att spara räcker inte: klicka på Skicka för granskning när du är klar.', 'wpmu-revisor-frontend'); ?>
+                    <strong><?php echo esc_html__('You are suggesting changes.', 'revisionary-municipio-frontend'); ?></strong>
+                    <?php echo esc_html__('Nothing is published until an editor has approved it. Saving is not enough: click Submit for review when you are done.', 'revisionary-municipio-frontend'); ?>
                 <?php endif; ?>
             </p>
             <?php if ($previewUrl !== '') : ?>
                 <a href="<?php echo esc_url($previewUrl); ?>" target="_blank" rel="noopener" class="button">
-                    <?php echo esc_html__('Förhandsgranska ditt förslag', 'wpmu-revisor-frontend'); ?>
+                    <?php echo esc_html__('Preview your suggestion', 'revisionary-municipio-frontend'); ?>
                 </a>
             <?php endif; ?>
         </div>
