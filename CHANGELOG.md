@@ -5,6 +5,13 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-11-26
+
+### Changed
+
+- The package is now a regular WordPress plugin (`type: wordpress-plugin`) instead of a must-use plugin. It installs into `wp-content/plugins/revisionary-municipio-frontend/` and must be activated (per site or network-wide). The main file is renamed to `revisionary-municipio-frontend.php`.
+- Added the `Requires Plugins: revisionary` header, so WordPress requires Revisionary to be active before this plugin can be activated.
+
 ## [1.0.2] - 2026-11-26
 
 ### Changed

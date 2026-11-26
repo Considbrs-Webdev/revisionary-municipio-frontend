@@ -3,7 +3,9 @@
 /**
  * Plugin Name: Revisor frontend
  * Description: Simplified front-end experience for the "revisor" role (Revisionary) on Municipio/Modularity sites: no admin bar, floating "suggest changes" button, per-module pencils and login redirect to the front page or previous page.
- * Version:     1.0.2
+ * Version:     1.1.0
+ * Requires Plugins: revisionary
+ * Requires PHP: 8.0
  */
 
 if (!defined('ABSPATH')) {

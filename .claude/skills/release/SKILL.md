@@ -1,6 +1,6 @@
 ---
 name: release
-description: Cut a new version of the wpmu-revisor-frontend plugin - bump the version, update CHANGELOG.md, commit, tag, and publish a GitHub release. Use when the user asks to "release", "cut a version", "bump the version", or "tag a release".
+description: Cut a new version of the revisionary-municipio-frontend plugin - bump the version, update CHANGELOG.md, commit, tag, and publish a GitHub release. Use when the user asks to "release", "cut a version", "bump the version", or "tag a release".
 ---
 
 # Cutting a release
@@ -9,7 +9,7 @@ This plugin has no build step, no npm and no test suite. A release means: bump t
 it is declared, write a changelog entry, tag it and publish GitHub release notes. Work happens
 directly on `main` (there is no `dev` branch).
 
-Version lives in **one** place: the `* Version: X.Y.Z` header in `wpmu-revisor-frontend.php`.
+Version lives in **one** place: the `* Version: X.Y.Z` header in `revisionary-municipio-frontend.php`.
 Do **not** add a `"version"` field to `composer.json`: Composer and Packagist take the version from
 the Git tag.
 
@@ -42,7 +42,7 @@ confirmed entry at the top of `CHANGELOG.md` (after the header, before the previ
 ## 4. Verify
 
 ```bash
-for f in wpmu-revisor-frontend.php $(find src -name '*.php'); do php -l "$f"; done
+for f in revisionary-municipio-frontend.php $(find src -name '*.php'); do php -l "$f"; done
 composer validate --no-check-publish
 ```
 
@@ -55,7 +55,7 @@ The release commit touches only the version header and the changelog (feature/fi
 made beforehand, never bundled into it):
 
 ```bash
-git add wpmu-revisor-frontend.php CHANGELOG.md
+git add revisionary-municipio-frontend.php CHANGELOG.md
 git commit -m "Release X.Y.Z"
 ```
 
@@ -88,6 +88,6 @@ EOF2
 
 ## Deploying
 
-The plugin is installed as a must-use plugin (`wp-content/mu-plugins/wpmu-revisor-frontend/`).
-Updating a site means updating that folder (or the Composer package that provides it) to the new
-tag; `mu-plugins/loader.php` must load plugins from subdirectories. No build assets are involved.
+The plugin is a regular WordPress plugin (`wp-content/plugins/revisionary-municipio-frontend/`), installed via
+Composer (`considbrs-webdev/revisionary-municipio-frontend`) and activated per site or network-wide. Updating
+a site means bumping the required version; no build assets are involved.

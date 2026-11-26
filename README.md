@@ -1,6 +1,6 @@
 # Revisor frontend (Municipio + Revisionary)
 
-A plugin (currently installed as a must-use plugin) that gives the `revisor` role
+A WordPress plugin that gives the `revisor` role
 ([Revisionary](https://wordpress.org/plugins/revisionary/)) a simplified front-end experience on
 Municipio/Modularity sites. Revisors can suggest changes to pages and modules without ever
 publishing anything themselves.
@@ -54,11 +54,11 @@ that adds its hooks; `Plugin::boot()` registers them all.
 
 ## Composer
 
-Package: `considbrs-webdev/revisionary-municipio-frontend` (type `wordpress-muplugin`, MIT). It requires
+Package: `considbrs-webdev/revisionary-municipio-frontend` (type `wordpress-plugin`, MIT). It requires
 [Revisionary](https://wordpress.org/plugins/revisionary/) through [WPackagist](https://wpackagist.org)
 (`wpackagist-plugin/revisionary`). Composer ignores `repositories` declared by dependencies, so the
 consuming project must provide the WPackagist repository itself, and `composer/installers` must map
-`type:wordpress-muplugin` to `wp-content/mu-plugins/{$name}` (Municipio deployments already do both).
+`type:wordpress-plugin` to `wp-content/plugins/{$name}` (Municipio deployments already do both).
 
 Add it to the site's `composer.local.json` (or `composer.json`):
 
@@ -78,13 +78,14 @@ Until the package is registered on Packagist, add the repository as a VCS source
 ]
 ```
 
-The package installs into `wp-content/mu-plugins/wpmu-revisor-frontend/` (`extra.installer-name`), which
-`mu-plugins/loader.php` loads. Modularity (Municipio) is not on WPackagist and must be installed separately.
+The package installs into `wp-content/plugins/revisionary-municipio-frontend/` (`extra.installer-name`) and
+must then be activated (per site, or network-activated on multisite). WordPress 6.5+ requires Revisionary to
+be active first (`Requires Plugins` header). Modularity (Municipio) is not on WPackagist and must be installed separately.
 
 ## Installation
 
-Place the folder in `wp-content/mu-plugins/wpmu-revisor-frontend/`. This requires `mu-plugins/loader.php`
-to load plugins from subdirectories, and that Revisionary and Modularity are active.
+Via Composer (see above), or place the folder in `wp-content/plugins/revisionary-municipio-frontend/` and activate
+it. Revisionary and Modularity must be active.
 
 ## Filters
 
