@@ -22,6 +22,16 @@ final class AdminChrome
         'acf-group_64227d79a7f57',  // Quick links
         'acf-group_646c5d26e3359',  // Exclude page title from Google Translate
         'acf-group_6784bb5c51d70',  // Post icon
+        'acf-group_56c33cf1470dc',  // Display settings
+        'acf-group_56d83cff12bb3',  // Navigation settings
+        'acf-group_591c10ab88d77',  // Feedback forwarding
+        'customer-feedback-exclude', // Customer feedback (exclude form)
+        'customer-feedback-summary-meta', // Feedback summary
+        'typesense-search',         // Search settings
+        'tsf-inpost-box',           // SEO Settings (The SEO Framework)
+        'acf-group_636e424039120',  // Language for screen readers
+        'postimagediv',             // Featured image
+        'pageparentdiv',            // Page attributes
         'modularity-shortcode',     // Modularity Shortcode
         'modularity-usage',         // Module usage
     ];
