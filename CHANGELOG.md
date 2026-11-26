@@ -5,6 +5,12 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-11-26
+
+### Changed
+
+- Revisors see fewer page settings in wp-admin. These are now hidden: display settings, navigation settings, feedback forwarding, customer feedback and its summary, search settings, featured image, page attributes, SEO settings and the screen reader language. Their values are kept unchanged when a suggestion is saved.
+
 ## [1.2.0] - 2026-11-26
 
 ### Changed
