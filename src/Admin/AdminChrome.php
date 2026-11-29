@@ -41,6 +41,7 @@ final class AdminChrome
         add_filter('show_admin_bar', [$this, 'hideAdminBar'], 999);
         // Also inside admin (the filter above covers the front end; this one runs last).
         add_filter('show_admin_bar', [$this, 'hideAdminBar'], 1000);
+        add_action('admin_init', [$this, 'blockModulesEditor']);
         add_action('admin_head', [$this, 'printStyles']);
         add_action('in_admin_header', [$this, 'printBackBar']);
     }
@@ -51,6 +52,23 @@ final class AdminChrome
     public function hideAdminBar($show)
     {
         return Revisor::isRevisor() ? false : $show;
+    }
+
+    /**
+     * Block Modularity's modules editor (options.php?page=modularity-editor) for revisors.
+     * Revisors change modules via the front end pencils, never via this view.
+     */
+    public function blockModulesEditor(): void
+    {
+        if (!Revisor::isRevisor() || ($_GET['page'] ?? '') !== 'modularity-editor') {
+            return;
+        }
+
+        wp_die(
+            esc_html__('You do not have access to the modules editor.', 'revisionary-municipio-frontend'),
+            '',
+            ['response' => 403, 'back_link' => true]
+        );
     }
 
     /**
@@ -68,7 +86,9 @@ final class AdminChrome
         ?>
         <style>
             #wpadminbar,
-            #adminmenumain { display: none !important; }
+            #adminmenumain,
+            /* Modularity's "Content / Modules" tab bar (the modules editor is blocked for revisors) */
+            #modularity-tabs { display: none !important; }
             html.wp-toolbar { padding-top: 0 !important; }
 
             /* Metaboxes revisors do not need to see (hidden with CSS, values are still submitted unchanged) */

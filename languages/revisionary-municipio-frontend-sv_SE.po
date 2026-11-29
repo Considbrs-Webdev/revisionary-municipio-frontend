@@ -70,6 +70,9 @@ msgstr "Inget publiceras förrän en redaktör har godkänt det. Att spara räck
 msgid "Preview your suggestion"
 msgstr "Förhandsgranska ditt förslag"
 
+msgid "You do not have access to the modules editor."
+msgstr "Du har inte åtkomst till modulredigeraren."
+
 msgid "Back to the page"
 msgstr "Tillbaka till sidan"
 

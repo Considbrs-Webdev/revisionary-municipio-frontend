@@ -99,6 +99,9 @@ msgid "Preview your suggestion"
 msgstr ""
 
 #: src/Admin/AdminChrome.php:90
+msgid "You do not have access to the modules editor."
+msgstr ""
+
 msgid "Back to the page"
 msgstr ""
 
