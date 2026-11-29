@@ -5,6 +5,12 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.1] - 2026-11-29
+
+### Changed
+
+- On the "E-mail notifications" settings page the list of available tags is now a panel to the right that stays visible while scrolling, with a short description for each tag. On narrow screens it is shown above the templates.
+
 ## [1.4.0] - 2026-11-29
 
 ### Added
