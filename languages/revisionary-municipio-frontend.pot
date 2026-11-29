@@ -177,7 +177,7 @@ msgstr ""
 msgid "E-mail notifications"
 msgstr ""
 
-msgid "Change the subject and text of the e-mails Revisionary sends. Use the tags below to insert page title, links and so on. Leave a field empty to use the default text."
+msgid "Change the subject and text of the e-mails Revisionary sends. Use the available tags to insert page title, links and so on. Leave a field empty to use the default text."
 msgstr ""
 
 msgid "Available tags"

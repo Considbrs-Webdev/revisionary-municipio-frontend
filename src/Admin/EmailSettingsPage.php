@@ -77,26 +77,31 @@ final class EmailSettingsPage
         <div class="wrap">
             <h1><?php echo esc_html__('E-mail notifications', $domain); ?></h1>
             <?php settings_errors(); ?>
-            <p><?php echo esc_html__('Change the subject and text of the e-mails Revisionary sends. Use the tags below to insert page title, links and so on. Leave a field empty to use the default text.', $domain); ?></p>
+            <p><?php echo esc_html__('Change the subject and text of the e-mails Revisionary sends. Use the available tags to insert page title, links and so on. Leave a field empty to use the default text.', $domain); ?></p>
+
+            <style>
+                .wpmu-email-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; max-width: 1300px; }
+                .wpmu-email-tags { position: sticky; top: 48px; background: #fff; border: 1px solid #c3c4c7; border-radius: 4px; padding: 14px 16px; box-shadow: 0 1px 1px rgba(0, 0, 0, .04); }
+                .wpmu-email-tags h2 { margin: 0 0 4px; padding: 0; font-size: 14px; }
+                .wpmu-email-tags p { margin: 0 0 10px; color: #50575e; }
+                .wpmu-email-tags ul { margin: 0 0 12px; padding: 0; list-style: none; max-height: calc(100vh - 330px); overflow-y: auto; }
+                .wpmu-email-tag { display: block; width: 100%; margin: 0 0 6px; padding: 6px 10px; text-align: left; line-height: 1.35; cursor: pointer; background: #f6f7f7; border: 1px solid #dcdcde; border-radius: 3px; }
+                .wpmu-email-tag:hover, .wpmu-email-tag:focus { background: #f0f6fc; border-color: #2271b1; }
+                .wpmu-email-tag code { display: block; padding: 0; background: none; color: #2271b1; font-size: 13px; font-weight: 600; }
+                .wpmu-email-tag span { display: block; font-size: 12px; color: #50575e; }
+                .wpmu-email-tags .description { margin: 0; font-size: 12px; }
+                @media (max-width: 1100px) {
+                    .wpmu-email-layout { grid-template-columns: minmax(0, 1fr); }
+                    .wpmu-email-tags { position: static; order: -1; }
+                    .wpmu-email-tags ul { max-height: none; }
+                }
+            </style>
 
             <form method="post" action="options.php">
                 <?php settings_fields(self::GROUP); ?>
 
-                <div class="postbox" style="padding:12px 16px;max-width:900px;">
-                    <h2 style="padding-left:0;"><?php echo esc_html__('Available tags', $domain); ?></h2>
-                    <p><?php echo esc_html__('Click a tag to insert it where the cursor is.', $domain); ?></p>
-                    <p>
-                        <?php foreach (EmailTemplates::tags() as $tag => $description) : ?>
-                            <button type="button" class="button wpmu-email-tag" data-tag="<?php echo esc_attr($tag); ?>" title="<?php echo esc_attr($description); ?>">
-                                <code><?php echo esc_html($tag); ?></code>
-                            </button>
-                        <?php endforeach; ?>
-                    </p>
-                    <p class="description">
-                        <?php echo esc_html__('Links: write for example <a href="{published_url}">View the page</a> to get a clickable link with your own text. A bare tag such as {published_url} shows the full address.', $domain); ?>
-                    </p>
-                </div>
-
+                <div class="wpmu-email-layout">
+                <div class="wpmu-email-templates">
                 <?php foreach (EmailTemplates::definitions() as $key => $definition) :
                     $template = EmailTemplates::get($key);
                     $name = EmailTemplates::OPTION . '[' . $key . ']';
@@ -122,6 +127,26 @@ final class EmailSettingsPage
                 <?php endforeach; ?>
 
                 <?php submit_button(); ?>
+                </div>
+
+                <aside class="wpmu-email-tags">
+                    <h2><?php echo esc_html__('Available tags', $domain); ?></h2>
+                    <p><?php echo esc_html__('Click a tag to insert it where the cursor is.', $domain); ?></p>
+                    <ul>
+                        <?php foreach (EmailTemplates::tags() as $tag => $description) : ?>
+                            <li>
+                                <button type="button" class="wpmu-email-tag" data-tag="<?php echo esc_attr($tag); ?>">
+                                    <code><?php echo esc_html($tag); ?></code>
+                                    <span><?php echo esc_html($description); ?></span>
+                                </button>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                    <p class="description">
+                        <?php echo esc_html__('Links: write for example <a href="{published_url}">View the page</a> to get a clickable link with your own text. A bare tag such as {published_url} shows the full address.', $domain); ?>
+                    </p>
+                </aside>
+                </div>
             </form>
         </div>
         <script>
@@ -131,6 +156,7 @@ final class EmailSettingsPage
                     el.addEventListener('focus', function () { last = el; });
                 });
                 document.querySelectorAll('.wpmu-email-tag').forEach(function (btn) {
+                    btn.addEventListener('mousedown', function (ev) { ev.preventDefault(); });
                     btn.addEventListener('click', function () {
                         if (!last) { return; }
                         var s = last.selectionStart, e = last.selectionEnd, tag = btn.dataset.tag;

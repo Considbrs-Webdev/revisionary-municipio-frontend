@@ -137,8 +137,8 @@ msgstr "Länk till sidans väntande revisioner"
 msgid "E-mail notifications"
 msgstr "E-postnotiser"
 
-msgid "Change the subject and text of the e-mails Revisionary sends. Use the tags below to insert page title, links and so on. Leave a field empty to use the default text."
-msgstr "Ändra ämne och text i de mejl som Revisionary skickar. Använd taggarna nedan för att lägga in sidtitel, länkar och liknande. Lämna ett fält tomt för att använda standardtexten."
+msgid "Change the subject and text of the e-mails Revisionary sends. Use the available tags to insert page title, links and so on. Leave a field empty to use the default text."
+msgstr "Ändra ämne och text i de mejl som Revisionary skickar. Använd de tillgängliga taggarna för att lägga in sidtitel, länkar och liknande. Lämna ett fält tomt för att använda standardtexten."
 
 msgid "Available tags"
 msgstr "Tillgängliga taggar"
