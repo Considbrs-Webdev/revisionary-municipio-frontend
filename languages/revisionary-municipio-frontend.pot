@@ -122,3 +122,76 @@ msgstr ""
 #. Plugin header
 msgid "Simplified front-end experience for the \"revisor\" role (Revisionary) on Municipio/Modularity sites: no admin bar, floating \"suggest changes\" button, per-module pencils and login redirect to the front page or previous page."
 msgstr ""
+
+msgid "Revision submitted – to editors"
+msgstr ""
+
+msgid "Sent to editors when a revisor has submitted a suggestion for review."
+msgstr ""
+
+msgid "[{site_name}] New suggestion for \"{page_title}\""
+msgstr ""
+
+msgid "{submitter} has submitted a suggestion for the {post_type} \"{page_title}\".\n\n<a href=\"{preview_url}\">Preview and approve</a>\n<a href=\"{edit_url}\">Edit the suggestion</a>\n<a href=\"{queue_url}\">All pending revisions for the page</a>"
+msgstr ""
+
+msgid "Revision approved – to the submitter"
+msgstr ""
+
+msgid "Sent to the revisor who submitted the suggestion when it has been approved."
+msgstr ""
+
+msgid "[{site_name}] Your suggestion for \"{page_title}\" has been approved"
+msgstr ""
+
+msgid "Hi {recipient},\n\nYour suggestion for the {post_type} \"{page_title}\" has been approved.\n\n<a href=\"{published_url}\">View the page</a>"
+msgstr ""
+
+msgid "Name of the website"
+msgstr ""
+
+msgid "Title of the page"
+msgstr ""
+
+msgid "Content type, e.g. \"page\""
+msgstr ""
+
+msgid "Name of the revisor who submitted the suggestion"
+msgstr ""
+
+msgid "Name of the person receiving the e-mail"
+msgstr ""
+
+msgid "Link to the published page"
+msgstr ""
+
+msgid "Link to a preview of the suggestion"
+msgstr ""
+
+msgid "Link to edit the suggestion"
+msgstr ""
+
+msgid "Link to the page's pending revisions"
+msgstr ""
+
+msgid "E-mail notifications"
+msgstr ""
+
+msgid "Change the subject and text of the e-mails Revisionary sends. Use the tags below to insert page title, links and so on. Leave a field empty to use the default text."
+msgstr ""
+
+msgid "Available tags"
+msgstr ""
+
+msgid "Click a tag to insert it where the cursor is."
+msgstr ""
+
+msgid "Links: write for example <a href=\"{published_url}\">View the page</a> to get a clickable link with your own text. A bare tag such as {published_url} shows the full address."
+msgstr ""
+
+msgid "Subject"
+msgstr ""
+
+msgid "Message"
+msgstr ""
+

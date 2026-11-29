@@ -82,3 +82,76 @@ msgstr "Tack! Ditt förslag är inskickat för granskning. Inget publiceras för
 msgid "Close"
 msgstr "Stäng"
 
+
+msgid "Revision submitted – to editors"
+msgstr "Revision inskickad – till redaktörer"
+
+msgid "Sent to editors when a revisor has submitted a suggestion for review."
+msgstr "Skickas till redaktörer när en revisor har skickat in ett förslag för granskning."
+
+msgid "[{site_name}] New suggestion for \"{page_title}\""
+msgstr "[{site_name}] Nytt förslag för \"{page_title}\""
+
+msgid "{submitter} has submitted a suggestion for the {post_type} \"{page_title}\".\n\n<a href=\"{preview_url}\">Preview and approve</a>\n<a href=\"{edit_url}\">Edit the suggestion</a>\n<a href=\"{queue_url}\">All pending revisions for the page</a>"
+msgstr "{submitter} har skickat in ett förslag för {post_type} \"{page_title}\".\n\n<a href=\"{preview_url}\">Förhandsgranska och godkänn</a>\n<a href=\"{edit_url}\">Redigera förslaget</a>\n<a href=\"{queue_url}\">Alla väntande revisioner för sidan</a>"
+
+msgid "Revision approved – to the submitter"
+msgstr "Revision godkänd – till den som skickade in"
+
+msgid "Sent to the revisor who submitted the suggestion when it has been approved."
+msgstr "Skickas till revisorn som skickade in förslaget när det har godkänts."
+
+msgid "[{site_name}] Your suggestion for \"{page_title}\" has been approved"
+msgstr "[{site_name}] Ditt förslag för \"{page_title}\" har godkänts"
+
+msgid "Hi {recipient},\n\nYour suggestion for the {post_type} \"{page_title}\" has been approved.\n\n<a href=\"{published_url}\">View the page</a>"
+msgstr "Hej {recipient},\n\nDitt förslag för {post_type} \"{page_title}\" har godkänts.\n\n<a href=\"{published_url}\">Visa sidan</a>"
+
+msgid "Name of the website"
+msgstr "Webbplatsens namn"
+
+msgid "Title of the page"
+msgstr "Sidans titel"
+
+msgid "Content type, e.g. \"page\""
+msgstr "Innehållstyp, t.ex. \"sida\""
+
+msgid "Name of the revisor who submitted the suggestion"
+msgstr "Namn på revisorn som skickade in förslaget"
+
+msgid "Name of the person receiving the e-mail"
+msgstr "Namn på den som får mejlet"
+
+msgid "Link to the published page"
+msgstr "Länk till den publicerade sidan"
+
+msgid "Link to a preview of the suggestion"
+msgstr "Länk till förhandsgranskning av förslaget"
+
+msgid "Link to edit the suggestion"
+msgstr "Länk för att redigera förslaget"
+
+msgid "Link to the page's pending revisions"
+msgstr "Länk till sidans väntande revisioner"
+
+msgid "E-mail notifications"
+msgstr "E-postnotiser"
+
+msgid "Change the subject and text of the e-mails Revisionary sends. Use the tags below to insert page title, links and so on. Leave a field empty to use the default text."
+msgstr "Ändra ämne och text i de mejl som Revisionary skickar. Använd taggarna nedan för att lägga in sidtitel, länkar och liknande. Lämna ett fält tomt för att använda standardtexten."
+
+msgid "Available tags"
+msgstr "Tillgängliga taggar"
+
+msgid "Click a tag to insert it where the cursor is."
+msgstr "Klicka på en tagg för att lägga in den där markören står."
+
+msgid "Links: write for example <a href=\"{published_url}\">View the page</a> to get a clickable link with your own text. A bare tag such as {published_url} shows the full address."
+msgstr "Länkar: skriv till exempel <a href=\"{published_url}\">Visa sidan</a> för att få en klickbar länk med egen text. En fristående tagg som {published_url} visar hela adressen."
+
+msgid "Subject"
+msgstr "Ämne"
+
+msgid "Message"
+msgstr "Meddelande"
+

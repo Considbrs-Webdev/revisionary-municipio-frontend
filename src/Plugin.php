@@ -4,11 +4,13 @@ namespace WpmuRevisorFrontend;
 
 use WpmuRevisorFrontend\Admin\AdminChrome;
 use WpmuRevisorFrontend\Admin\EditorGuidance;
+use WpmuRevisorFrontend\Admin\EmailSettingsPage;
 use WpmuRevisorFrontend\Auth\LoginRedirect;
 use WpmuRevisorFrontend\Frontend\FloatingButtons;
 use WpmuRevisorFrontend\Frontend\ModulePencils;
 use WpmuRevisorFrontend\Frontend\UnsentChangesBar;
 use WpmuRevisorFrontend\Navigation\SubmitReturn;
+use WpmuRevisorFrontend\Notifications\EmailTemplates;
 use WpmuRevisorFrontend\Support\Capabilities;
 
 if (!defined('ABSPATH')) {
@@ -55,6 +57,8 @@ final class Plugin
             new ModulePencils(),
             new UnsentChangesBar(),
             new SubmitReturn(),
+            new EmailTemplates(),
+            new EmailSettingsPage(),
         ];
     }
 }
