@@ -5,6 +5,13 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.1] - 2026-11-29
+
+### Changed
+
+- Revisors no longer see the "Content / Modules" tabs when editing a page in wp-admin.
+- Revisors can no longer open the Modularity modules editor (`options.php?page=modularity-editor`); they get an "access denied" message instead. Modules are still changed through the pencils on the front end.
+
 ## [1.3.0] - 2026-11-26
 
 ### Changed
