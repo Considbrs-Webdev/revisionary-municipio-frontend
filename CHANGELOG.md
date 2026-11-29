@@ -5,6 +5,16 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-11-29
+
+### Added
+
+- New settings page "E-mail notifications" under Revisions, where administrators can edit the subject and text of the e-mail sent to editors when a revision is submitted and the e-mail sent to the revisor when a revision is approved. Tags such as `{page_title}`, `{published_url}`, `{preview_url}` and `{edit_url}` insert the page title and links, and can be clicked to insert them into the text.
+
+### Changed
+
+- These two notification e-mails are now sent as HTML, with links in the text, and default to a Swedish text on Swedish sites.
+
 ## [1.3.1] - 2026-11-29
 
 ### Changed

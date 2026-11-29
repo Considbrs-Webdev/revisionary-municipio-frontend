@@ -3,7 +3,7 @@
 /**
  * Plugin Name: Revisionary Municipio Frontend
  * Description: Simplified front-end experience for the "revisor" role (Revisionary) on Municipio/Modularity sites: no admin bar, floating "suggest changes" button, per-module pencils and login redirect to the front page or previous page.
- * Version:     1.3.1
+ * Version:     1.4.0
  * Requires Plugins: revisionary
  * Requires PHP: 8.0
  * Text Domain: revisionary-municipio-frontend
