@@ -132,7 +132,7 @@ msgstr ""
 msgid "[{site_name}] New suggestion for \"{page_title}\""
 msgstr ""
 
-msgid "{submitter} has submitted a suggestion for the {post_type} \"{page_title}\".\n\n<a href=\"{preview_url}\">Preview and approve</a>\n<a href=\"{edit_url}\">Edit the suggestion</a>\n<a href=\"{queue_url}\">All pending revisions for the page</a>"
+msgid "{submitter} has submitted a suggestion for the {post_type} \"{page_title}\".\n\nThe suggestion was made on the page: <a href=\"{source_url}\">{source_title}</a>\n\n<a href=\"{preview_url}\">Preview and approve</a>\n<a href=\"{edit_url}\">Edit the suggestion</a>\n<a href=\"{queue_url}\">All pending revisions for the page</a>"
 msgstr ""
 
 msgid "Revision approved – to the submitter"
@@ -160,6 +160,12 @@ msgid "Name of the revisor who submitted the suggestion"
 msgstr ""
 
 msgid "Name of the person receiving the e-mail"
+msgstr ""
+
+msgid "Title of the page the suggestion was made from (e.g. where a module was edited)"
+msgstr ""
+
+msgid "Link to the page the suggestion was made from"
 msgstr ""
 
 msgid "Link to the published page"
@@ -195,3 +201,9 @@ msgstr ""
 msgid "Message"
 msgstr ""
 
+
+msgid "Made on page"
+msgstr ""
+
+msgid "(no title)"
+msgstr ""

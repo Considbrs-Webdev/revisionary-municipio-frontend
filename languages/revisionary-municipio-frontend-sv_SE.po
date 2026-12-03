@@ -92,8 +92,8 @@ msgstr "Skickas till redaktörer när en revisor har skickat in ett förslag fö
 msgid "[{site_name}] New suggestion for \"{page_title}\""
 msgstr "[{site_name}] Nytt förslag för \"{page_title}\""
 
-msgid "{submitter} has submitted a suggestion for the {post_type} \"{page_title}\".\n\n<a href=\"{preview_url}\">Preview and approve</a>\n<a href=\"{edit_url}\">Edit the suggestion</a>\n<a href=\"{queue_url}\">All pending revisions for the page</a>"
-msgstr "{submitter} har skickat in ett förslag för {post_type} \"{page_title}\".\n\n<a href=\"{preview_url}\">Förhandsgranska och godkänn</a>\n<a href=\"{edit_url}\">Redigera förslaget</a>\n<a href=\"{queue_url}\">Alla väntande revisioner för sidan</a>"
+msgid "{submitter} has submitted a suggestion for the {post_type} \"{page_title}\".\n\nThe suggestion was made on the page: <a href=\"{source_url}\">{source_title}</a>\n\n<a href=\"{preview_url}\">Preview and approve</a>\n<a href=\"{edit_url}\">Edit the suggestion</a>\n<a href=\"{queue_url}\">All pending revisions for the page</a>"
+msgstr "{submitter} har skickat in ett förslag för {post_type} \"{page_title}\".\n\nFörslaget gjordes på sidan: <a href=\"{source_url}\">{source_title}</a>\n\n<a href=\"{preview_url}\">Förhandsgranska och godkänn</a>\n<a href=\"{edit_url}\">Redigera förslaget</a>\n<a href=\"{queue_url}\">Alla väntande revisioner för sidan</a>"
 
 msgid "Revision approved – to the submitter"
 msgstr "Revision godkänd – till den som skickade in"
@@ -121,6 +121,12 @@ msgstr "Namn på revisorn som skickade in förslaget"
 
 msgid "Name of the person receiving the e-mail"
 msgstr "Namn på den som får mejlet"
+
+msgid "Title of the page the suggestion was made from (e.g. where a module was edited)"
+msgstr "Titel på sidan förslaget gjordes från (t.ex. där en modul redigerades)"
+
+msgid "Link to the page the suggestion was made from"
+msgstr "Länk till sidan förslaget gjordes från"
 
 msgid "Link to the published page"
 msgstr "Länk till den publicerade sidan"
@@ -155,3 +161,9 @@ msgstr "Ämne"
 msgid "Message"
 msgstr "Meddelande"
 
+
+msgid "Made on page"
+msgstr "Gjord på sida"
+
+msgid "(no title)"
+msgstr "(ingen titel)"

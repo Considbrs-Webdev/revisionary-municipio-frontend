@@ -3,6 +3,7 @@
 namespace WpmuRevisorFrontend\Notifications;
 
 use WpmuRevisorFrontend\Plugin;
+use WpmuRevisorFrontend\Revisions\SourcePage;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -44,7 +45,7 @@ final class EmailTemplates
                 'label' => __('Revision submitted – to editors', $domain),
                 'description' => __('Sent to editors when a revisor has submitted a suggestion for review.', $domain),
                 'subject' => __('[{site_name}] New suggestion for "{page_title}"', $domain),
-                'body' => __("{submitter} has submitted a suggestion for the {post_type} \"{page_title}\".\n\n<a href=\"{preview_url}\">Preview and approve</a>\n<a href=\"{edit_url}\">Edit the suggestion</a>\n<a href=\"{queue_url}\">All pending revisions for the page</a>", $domain),
+                'body' => __("{submitter} has submitted a suggestion for the {post_type} \"{page_title}\".\n\nThe suggestion was made on the page: <a href=\"{source_url}\">{source_title}</a>\n\n<a href=\"{preview_url}\">Preview and approve</a>\n<a href=\"{edit_url}\">Edit the suggestion</a>\n<a href=\"{queue_url}\">All pending revisions for the page</a>", $domain),
             ],
             'approval_revisor' => [
                 'label' => __('Revision approved – to the submitter', $domain),
@@ -70,6 +71,8 @@ final class EmailTemplates
             '{post_type}' => __('Content type, e.g. "page"', $domain),
             '{submitter}' => __('Name of the revisor who submitted the suggestion', $domain),
             '{recipient}' => __('Name of the person receiving the e-mail', $domain),
+            '{source_title}' => __('Title of the page the suggestion was made from (e.g. where a module was edited)', $domain),
+            '{source_url}' => __('Link to the page the suggestion was made from', $domain),
             '{published_url}' => __('Link to the published page', $domain),
             '{preview_url}' => __('Link to a preview of the suggestion', $domain),
             '{edit_url}' => __('Link to edit the suggestion', $domain),
@@ -144,17 +147,22 @@ final class EmailTemplates
 
         $typeObj = get_post_type_object($post->post_type);
 
+        // The page the revision was started from; falls back to the revised post itself (e.g. a page edited directly).
+        $source = SourcePage::forRevision($revisionId) ?? $post;
+
         $text = [
             '{site_name}' => wp_specialchars_decode(get_option('blogname'), ENT_QUOTES),
             '{page_title}' => wp_specialchars_decode(get_the_title($post), ENT_QUOTES),
             '{post_type}' => $typeObj ? mb_strtolower($typeObj->labels->singular_name) : $post->post_type,
             '{submitter}' => $submitter ? $submitter->display_name : '',
             '{recipient}' => $recipient ? $recipient->display_name : '',
+            '{source_title}' => wp_specialchars_decode(get_the_title($source), ENT_QUOTES),
         ];
 
         $adminUrl = static fn (string $path): string => function_exists('rvy_admin_url') ? rvy_admin_url($path) : admin_url($path);
 
         $url = [
+            '{source_url}' => (string) get_permalink($source),
             '{published_url}' => (string) get_permalink($post),
             '{preview_url}' => $revision && function_exists('rvy_preview_url') ? (string) rvy_preview_url($revision) : '',
             '{edit_url}' => $revision ? $adminUrl("post.php?action=edit&post={$revision->ID}") : '',

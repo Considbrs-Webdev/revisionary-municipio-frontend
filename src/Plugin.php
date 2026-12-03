@@ -10,6 +10,7 @@ use WpmuRevisorFrontend\Frontend\FloatingButtons;
 use WpmuRevisorFrontend\Frontend\ModulePencils;
 use WpmuRevisorFrontend\Frontend\UnsentChangesBar;
 use WpmuRevisorFrontend\Navigation\SubmitReturn;
+use WpmuRevisorFrontend\Revisions\SourcePage;
 use WpmuRevisorFrontend\Notifications\EmailTemplates;
 use WpmuRevisorFrontend\Support\Capabilities;
 
@@ -57,6 +58,7 @@ final class Plugin
             new ModulePencils(),
             new UnsentChangesBar(),
             new SubmitReturn(),
+            new SourcePage(),
             new EmailTemplates(),
             new EmailSettingsPage(),
         ];

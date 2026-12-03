@@ -3,6 +3,7 @@
 namespace WpmuRevisorFrontend\Frontend;
 
 use WpmuRevisorFrontend\Revisions\RevisionFinder;
+use WpmuRevisorFrontend\Revisions\SourcePage;
 use WpmuRevisorFrontend\Support\Revisor;
 
 if (!defined('ABSPATH')) {
@@ -118,7 +119,7 @@ final class ModulePencils
             }
 
             $urls[$id] = [
-                'url' => $target['url'],
+                'url' => $target['existing'] ? $target['url'] : add_query_arg(SourcePage::QUERY_ARG, $postId, $target['url']),
                 'existing' => $target['existing'],
                 'type' => $typeObj->labels->singular_name ?? $module->post_type,
                 'title' => get_the_title($module) ?: '',
