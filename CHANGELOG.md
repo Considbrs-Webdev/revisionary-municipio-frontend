@@ -5,6 +5,15 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] - 2026-12-03
+
+### Added
+
+- A suggestion now remembers the page it was started from. When a revisor clicks the pencil on a module, the page they were viewing is saved with the revision.
+- New e-mail tags `{source_title}` and `{source_url}` insert the title of, and a link to, that page. If the page is unknown (for example when a page was edited directly) they refer to the revised page itself.
+- The default "new suggestion" e-mail now includes a line saying which page the suggestion was made on. Templates already saved on the settings page are not changed; add the new tags to them manually.
+- New column "Made on page" in the revisions queue, placed after "Published post", linking to the page the suggestion was made from.
+
 ## [1.4.1] - 2026-11-29
 
 ### Changed
